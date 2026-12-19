@@ -1,0 +1,108 @@
+<page-meta page-style="{{detail ? 'overflow: hidden;' : ''}}" />
+<app-shell selected="functions">
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
+    <view class="page-content">
+      <view wx:if="{{!theme}}" class="card panel">
+        <view class="section-title">创建第一个主题</view>
+        <view class="meta">按主题收藏地点、管理分类和记录笔记，内容默认私有。</view>
+        <button class="primary-button save" bindtap="createTheme">创建主题</button>
+      </view>
+      <block wx:else>
+        <view class="card panel">
+          <view class="row title-row">
+            <picker class="grow" range="{{themes}}" range-key="name" value="{{themeIndex}}" bindchange="switchTheme">
+              <view class="heading ellipsis">{{theme.name}} ▾</view>
+            </picker>
+            <button class="link" bindtap="manageCategories">分类管理</button>
+            <button class="link" bindtap="manage" disabled="{{busy}}" aria-label="主题管理">•••</button>
+          </view>
+          <address-search disabled="{{busy}}" bind:select="selected" />
+          <map
+            id="favorites"
+            class="map"
+            latitude="{{center.latitude}}"
+            longitude="{{center.longitude}}"
+            scale="{{scale}}"
+            markers="{{markers}}"
+            bindmarkertap="marker"
+            bindcallouttap="marker"
+            bindtap="pick"
+          />
+          <view class="row space-between">
+            <button class="link" bindtap="home">{{theme.centerLongitude != null ? '回到主题中心' : '适配视野'}}</button>
+            <button class="link" bindtap="locate">我的位置</button>
+          </view>
+        </view>
+        <view class="card panel">
+          <view class="handle" bindtap="toggleList"></view>
+          <view class="row space-between">
+            <view class="heading grow" bindtap="toggleList">我的地点 {{expanded ? '⌃' : '⌄'}}</view>
+            <button class="link" bindtap="add">＋ 添加地点</button>
+          </view>
+          <block wx:if="{{expanded}}">
+            <view class="tools">
+              <input
+                class="form-input"
+                maxlength="200"
+                value="{{keyword}}"
+                placeholder="搜索已保存地点"
+                confirm-type="search"
+                bindinput="input"
+                bindconfirm="search"
+              />
+              <picker range="{{categories}}" range-key="name" value="{{categoryIndex}}" bindchange="category">
+                <view class="choice ellipsis">{{categories[categoryIndex].name}} ▾</view>
+              </picker>
+              <button class="link" bindtap="search">查询</button>
+            </view>
+            <view class="meta">仅筛选列表，地图保留全部地点。</view>
+            <view wx:if="{{loading}}" class="empty">正在加载地点…</view>
+            <view wx:elif="{{error}}" class="error">
+              {{error}}
+              <button class="link" bindtap="retry">重新加载</button>
+            </view>
+            <view wx:elif="{{!items.length}}" class="empty">暂无符合条件的地点</view>
+            <block wx:else>
+              <view wx:for="{{items}}" wx:key="uuid" class="entry point {{selectedId === item.uuid ? 'active' : ''}}"
+                data-id="{{item.uuid}}" bindtap="focusPoint">
+                <view class="point-name">{{item.name}}</view>
+                <view class="meta">{{item.address || '未填写地址'}}</view>
+                <view class="row point-actions">
+                  <button class="link" data-id="{{item.uuid}}" catchtap="showDetail">查看详情</button>
+                  <button class="link navigate" data-index="{{index}}" catchtap="navigate"><view class="nav-arrow"></view>导航</button>
+                </view>
+              </view>
+              <pagination page-num="{{pageNum}}" page-size="{{pageSize}}" total="{{total}}" label="地点" bind:change="onPageChange" />
+            </block>
+          </block>
+        </view>
+      </block>
+    </view>
+  </page-state>
+</app-shell>
+<root-portal wx:if="{{detail}}">
+  <view class="mask" bindtap="close" catchtouchmove="preventScroll"></view>
+  <view class="sheet">
+    <view class="bar row space-between">
+      <text class="section-title">{{detail.uuid ? '我的地点' : '选中地点'}}</text>
+      <button bindtap="close">关闭</button>
+    </view>
+    <scroll-view scroll-y class="content">
+      <view class="heading label">{{detail.name}}</view>
+      <view>{{detail.address || detail.district || '未填写地址'}}</view>
+      <view class="row space-between">
+        <text class="meta">{{detail.longitude}}, {{detail.latitude}}</text>
+        <button class="link" bindtap="copy">复制坐标</button>
+      </view>
+      <block wx:if="{{detail.uuid}}">
+        <view class="label">文字笔记</view>
+        <text selectable class="note">{{detail.note || '暂无笔记'}}</text>
+      </block>
+      <view class="tools">
+        <button class="secondary-button" disabled="{{busy}}" bindtap="edit">{{detail.uuid ? '编辑地点' : '添加地点'}}</button>
+        <button class="primary-button navigate" disabled="{{busy}}" bindtap="navigate"><view class="nav-arrow"></view>导航</button>
+      </view>
+      <button wx:if="{{detail.uuid}}" class="link danger" disabled="{{busy}}" bindtap="removePoint">删除地点</button>
+    </scroll-view>
+  </view>
+</root-portal>
