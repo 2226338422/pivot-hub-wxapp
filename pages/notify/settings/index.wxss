@@ -1,0 +1,122 @@
+.tip,
+.empty {
+  font-size: 26rpx;
+  color: #747b89;
+}
+
+.tip {
+  margin: 0 4rpx 22rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 96rpx 0;
+}
+
+.list {
+  padding: 0 26rpx;
+}
+
+.entry {
+  padding: 30rpx 0;
+  gap: 16rpx;
+}
+
+.entry + .entry {
+  border-top: 1rpx solid #eef0f6;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+}
+
+.name {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.description {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  line-height: 1.6;
+  color: #777d89;
+}
+
+.pill {
+  margin-left: 12rpx;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.actions button {
+  width: auto;
+  margin: 0;
+  padding: 0 24rpx;
+  font-size: 25rpx;
+  line-height: 62rpx;
+}
+
+.mask,
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 300;
+}
+
+.mask {
+  top: 0;
+  background: rgba(23, 29, 50, .38);
+}
+
+.sheet {
+  z-index: 301;
+  background: #fff;
+  padding: 0 30rpx calc(24rpx + env(safe-area-inset-bottom));
+  border-radius: 32rpx 32rpx 0 0;
+}
+
+.bar {
+  border-bottom: 1rpx solid #eef0f6;
+}
+
+.bar button {
+  width: auto;
+  margin: 0;
+  padding: 0 8rpx;
+  line-height: 100rpx;
+  font-size: 28rpx;
+  color: #5264cc;
+  background: transparent;
+}
+
+.content {
+  height: 58vh;
+}
+
+.binding {
+  text-align: center;
+  padding: 28rpx 0;
+}
+
+.qr {
+  width: 340rpx;
+  height: 340rpx;
+  margin-bottom: 16rpx;
+}
+
+.link {
+  display: block;
+  margin: 20rpx 0;
+  font-size: 24rpx;
+  color: #5262cf;
+  word-break: break-all;
+}

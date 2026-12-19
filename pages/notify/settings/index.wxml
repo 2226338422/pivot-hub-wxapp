@@ -1,0 +1,61 @@
+<page-meta page-style="{{visible ? 'overflow: hidden;' : ''}}" />
+<app-shell selected="functions">
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
+    <view class="page-content">
+      <view class="tip">选择接收消息的渠道，切换后立即生效。</view>
+      <view wx:if="{{!items.length}}" class="empty">暂无可配置的通知渠道</view>
+      <view wx:else class="card list">
+        <view wx:for="{{items}}" wx:key="channel" class="row entry">
+          <view class="info">
+            <text class="name">{{item.name}}</text>
+            <text wx:if="{{item.requireBind && !item.available}}" class="pill">未绑定</text>
+            <view wx:if="{{item.detail}}" class="description">{{item.detail}}</view>
+          </view>
+          <view class="actions">
+            <switch
+              checked="{{item.enabled}}"
+              color="#6b7cf1"
+              disabled="{{!item.available || saving}}"
+              data-index="{{index}}"
+              aria-label="{{item.name}}"
+              bindchange="toggle"
+            />
+            <button
+              wx:if="{{item.canBind}}"
+              class="secondary-button"
+              data-index="{{index}}"
+              disabled="{{saving}}"
+              bindtap="binding"
+            >{{item.available ? '解绑' : '绑定'}}</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </page-state>
+</app-shell>
+<root-portal wx:if="{{visible}}">
+  <view class="mask" bindtap="close" catchtouchmove="preventScroll"></view>
+  <view class="sheet">
+    <view class="row space-between bar">
+      <text class="section-title">绑定{{bindTitle}}</text>
+      <button bindtap="close">取消</button>
+    </view>
+    <scroll-view class="content" scroll-y>
+      <view class="binding">
+        <block wx:if="{{bindError}}">
+          <view class="tip">{{bindError}}</view>
+          <button class="secondary-button" bindtap="loadQr">重新获取</button>
+        </block>
+        <block wx:elif="{{qrUrl}}">
+          <image class="qr" mode="aspectFit" src="{{qrUrl}}" binderror="imageError" />
+          <view class="tip">用微信扫码关注，绑定成功后此窗口会自动关闭。</view>
+        </block>
+        <view wx:else class="empty">正在获取二维码…</view>
+        <block wx:if="{{link}}">
+          <text class="link" selectable>{{link}}</text>
+          <button class="primary-button" bindtap="copyLink">复制绑定链接</button>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+</root-portal>
