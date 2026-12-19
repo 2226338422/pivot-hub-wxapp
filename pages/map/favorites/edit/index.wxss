@@ -1,0 +1,5 @@
+@import "../index.wxss";
+
+.nearby {
+  max-height: 320rpx;
+}

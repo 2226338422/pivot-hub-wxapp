@@ -1,0 +1,43 @@
+<page-state state="{{state}}" message="{{message}}" bindretry="retry">
+  <view class="page-content">
+    <view class="card panel">
+      <address-search disabled="{{saving}}" bind:select="onSearch" />
+      <view class="meta">点击地图选择位置，或搜索具体地点。</view>
+      <map
+        class="map"
+        latitude="{{center.latitude}}"
+        longitude="{{center.longitude}}"
+        scale="{{position ? 15 : 5}}"
+        markers="{{markers}}"
+        bindtap="pick"
+      />
+      <view wx:if="{{position}}" class="meta">当前坐标　{{position.longitude}}, {{position.latitude}}</view>
+      <view wx:if="{{finding}}" class="meta">正在确认地点…</view>
+      <view wx:if="{{hint}}" class="meta">{{hint}}</view>
+      <button wx:if="{{hint && nearbyAddress}}" class="link" disabled="{{saving}}" bindtap="useAddress">使用选点地址</button>
+      <block wx:if="{{nearby.length}}">
+        <view class="label">附近地点 · 选择后使用该地点的坐标</view>
+        <scroll-view class="nearby" scroll-y>
+          <view wx:for="{{nearby}}" wx:key="index" class="entry" data-index="{{index}}" bindtap="selectNearby">
+            <view>{{item.name}}</view>
+            <view class="meta">{{item.address || item.district}}</view>
+          </view>
+        </scroll-view>
+      </block>
+    </view>
+    <view class="card panel">
+      <view class="label">地点名称 *</view>
+      <input class="form-input" maxlength="200" value="{{name}}" disabled="{{saving}}" data-key="name" bindinput="input" />
+      <view class="label">地址</view>
+      <input class="form-input" maxlength="500" value="{{address}}" disabled="{{saving}}" data-key="address" bindinput="input" />
+      <view class="label">分类</view>
+      <picker range="{{categories}}" range-key="name" value="{{categoryIndex}}" disabled="{{saving}}" bindchange="category">
+        <view class="form-input ellipsis">{{categories[categoryIndex].name}} ▾</view>
+      </picker>
+      <view class="label">文字笔记</view>
+      <textarea class="form-input notes" maxlength="10000" value="{{note}}" disabled="{{saving}}" data-key="note" bindinput="input" />
+    </view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <button class="primary-button save" loading="{{saving}}" disabled="{{saving || finding}}" bindtap="save">保存地点</button>
+  </view>
+</page-state>
