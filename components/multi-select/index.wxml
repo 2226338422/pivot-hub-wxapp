@@ -1,0 +1,64 @@
+<view class="field" bindtap="open">
+  <view class="tags">
+    <text wx:if="{{!tags.length}}" class="placeholder">{{loading ? '正在加载选项' : placeholder}}</text>
+    <view wx:for="{{tags}}" wx:key="value" class="tag">
+      <text>{{item.label}}</text>
+      <text class="remove" data-value="{{item.value}}" catchtap="remove" aria-label="移除{{item.label}}">×</text>
+    </view>
+  </view>
+  <view class="arrow"></view>
+</view>
+
+<block wx:if="{{visible}}">
+  <view class="mask" bindtap="cancel" catchtouchmove="preventScroll"></view>
+  <view class="sheet">
+    <view class="header">
+      <button class="sheet-button cancel" hover-class="pressed" bindtap="cancel">取消</button>
+      <text class="title">{{title}}</text>
+      <button
+        class="sheet-button confirm"
+        hover-class="pressed"
+        bindtap="confirm"
+        disabled="{{disabled || loading || !!error}}"
+      >确定</button>
+    </view>
+    <input
+      class="search"
+      placeholder="搜索名称或编码"
+      placeholder-class="search-placeholder"
+      value="{{keyword}}"
+      bindinput="search"
+    />
+    <view class="summary">
+      <text>已选 {{draft.length}} 项</text>
+      <button
+        class="sheet-button clear"
+        hover-class="pressed"
+        disabled="{{!draft.length}}"
+        bindtap="clear"
+      >清空</button>
+    </view>
+    <scroll-view scroll-y class="list">
+      <view wx:if="{{loading}}" class="hint">正在加载选项…</view>
+      <view wx:elif="{{error}}" class="hint">
+        <text>{{error}}</text>
+        <button class="sheet-button retry" hover-class="pressed" bindtap="retry">重新加载</button>
+      </view>
+      <view wx:elif="{{!rows.length}}" class="hint">{{keyword ? '没有匹配的选项' : '暂无选项'}}</view>
+      <block wx:else>
+        <view
+          wx:for="{{rows}}"
+          wx:key="value"
+          class="option {{item.checked ? 'selected' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="toggle"
+          aria-role="checkbox"
+          aria-checked="{{item.checked}}"
+        >
+          <text>{{item.label}}</text>
+          <view class="check"></view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+</block>
