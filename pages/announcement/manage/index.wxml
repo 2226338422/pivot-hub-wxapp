@@ -1,0 +1,57 @@
+<app-shell selected="functions">
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
+    <view class="page-content">
+      <button class="primary-button create" bindtap="create">＋ 新建公告</button>
+      <view class="card query">
+        <input class="form-input" maxlength="200" placeholder="搜索公告标题" value="{{title}}"
+          bindinput="onTitle" confirm-type="search" bindconfirm="search" />
+        <view class="controls filters">
+          <picker range="{{statuses}}" value="{{statusIndex}}" bindchange="onStatus">
+            <view class="choice">{{statuses[statusIndex]}} ▾</view>
+          </picker>
+          <button class="secondary-button" bindtap="reset">重置</button>
+          <button class="primary-button" bindtap="search">查询</button>
+        </view>
+        <view class="controls">
+          <sort-controls fields="{{fields}}" value="{{sort}}" bind:change="onSort" />
+        </view>
+      </view>
+
+      <view wx:if="{{loading}}" class="empty">正在加载公告…</view>
+      <view wx:elif="{{error}}" class="empty">
+        <view>{{error}}</view>
+        <button class="secondary-button" bindtap="retry">重新加载</button>
+      </view>
+      <view wx:elif="{{!items.length}}" class="empty">暂无公告</view>
+      <block wx:else>
+        <view wx:for="{{items}}" wx:key="uuid" class="card entry">
+          <view class="row">
+            <text class="title">{{item.title}}</text>
+            <text class="status status-{{item.status}}">{{item.statusName}}</text>
+          </view>
+          <view class="meta">创建时间　{{item.created}}</view>
+          <view class="meta">发布时间　{{item.published}}</view>
+          <view class="actions">
+            <button data-page="detail" data-id="{{item.uuid}}" bindtap="open">查看</button>
+            <button wx:if="{{item.status === 0}}" data-page="edit" data-id="{{item.uuid}}" bindtap="open">编辑</button>
+            <button
+              wx:if="{{item.status === 0 || item.status === 1}}"
+              class="{{item.status === 0 ? 'publish' : 'withdraw'}}"
+              data-index="{{index}}"
+              bindtap="changeStatus"
+              loading="{{busyId === item.uuid}}"
+              disabled="{{!!busyId}}"
+            >{{item.status === 0 ? '发布' : '撤回'}}</button>
+          </view>
+        </view>
+        <pagination
+          page-num="{{pageNum}}"
+          page-size="{{pageSize}}"
+          total="{{total}}"
+          label="公告"
+          bind:change="onPageChange"
+        />
+      </block>
+    </view>
+  </page-state>
+</app-shell>
