@@ -1,0 +1,157 @@
+@import "../index.wxss";
+
+page {
+  background: #f2f4fb;
+  color: #1d2030;
+}
+
+.card {
+  border: 0;
+  overflow: hidden;
+}
+
+.theme {
+  padding: 28rpx;
+  gap: 24rpx;
+}
+
+.pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 22rpx;
+  background: #eeefff;
+}
+
+.grow {
+  word-break: break-all;
+}
+
+.heading {
+  font-size: 36rpx;
+}
+
+.caption {
+  color: #797d89;
+  font-size: 26rpx;
+  margin-top: 6rpx;
+}
+
+.theme .caption {
+  margin: 0 0 6rpx;
+}
+
+.toolbar {
+  margin: 40rpx 4rpx 24rpx;
+}
+
+.toolbar .heading {
+  font-size: 32rpx;
+}
+
+.primary-button {
+  background: #6065ed;
+}
+
+button.create {
+  width: auto;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 28rpx;
+  margin: 0;
+}
+
+.category {
+  padding: 24rpx 8rpx 24rpx 28rpx;
+  transition: background-color .25s;
+}
+
+.category + .category {
+  border-top: 1rpx solid #eceef4;
+}
+
+.highlight {
+  background: #e7eaff;
+}
+
+.name {
+  font-size: 31rpx;
+  font-weight: 600;
+}
+
+.category button.link {
+  min-width: 84rpx;
+  line-height: 88rpx;
+  font-size: 29rpx;
+}
+
+.category button.more,
+button.close {
+  color: #676b78;
+  font-size: 42rpx;
+}
+
+.sheet {
+  padding: 0 32rpx;
+}
+
+.editor {
+  padding: 22rpx 0 calc(32rpx + env(safe-area-inset-bottom));
+}
+
+.editor .label {
+  margin: 32rpx 0 14rpx;
+  font-size: 30rpx;
+}
+
+.required {
+  color: #dc3949;
+}
+
+.editor .form-input {
+  background: #f3f4f9;
+  border: 0;
+  font-size: 30rpx;
+}
+
+.stepper {
+  border: 2rpx solid #dee0ea;
+  border-radius: 14rpx;
+  overflow: hidden;
+  margin-bottom: 14rpx;
+}
+
+.stepper button {
+  width: 128rpx;
+  margin: 0;
+  padding: 0;
+  background: #fafafe;
+  color: #575966;
+  font-size: 38rpx;
+  line-height: 84rpx;
+  border-radius: 0;
+}
+
+.stepper input {
+  height: 84rpx;
+  text-align: center;
+  font-size: 32rpx;
+  border-left: 2rpx solid #dee0ea;
+  border-right: 2rpx solid #dee0ea;
+}
+
+.actions {
+  margin-top: 52rpx;
+  gap: 20rpx;
+}
+
+.actions button {
+  flex: 1;
+  margin: 0;
+  height: 92rpx;
+  line-height: 92rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}

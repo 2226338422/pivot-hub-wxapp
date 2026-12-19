@@ -1,0 +1,58 @@
+<page-meta page-style="{{visible ? 'overflow: hidden;' : ''}}" />
+<page-state state="{{state}}" message="{{message}}" bindretry="retry">
+  <view class="page-content">
+    <view class="card theme row">
+      <view class="pin"><app-icon name="icon-pin" color="primary" size="64" /></view>
+      <view class="grow">
+        <view class="caption">当前主题</view>
+        <view class="heading">{{themeName}}</view>
+      </view>
+    </view>
+    <view class="row space-between toolbar">
+      <view class="heading">全部分类 ({{categories.length}})</view>
+      <button class="primary-button create" disabled="{{saving}}" bindtap="create">＋ 新建分类</button>
+    </view>
+    <view wx:if="{{error && !visible}}" class="error">{{error}}</view>
+    <view class="card list">
+      <view wx:if="{{!categories.length}}" class="empty">暂无分类，点击「新建分类」添加</view>
+      <view wx:for="{{categories}}" wx:key="uuid" class="row category {{highlightId === item.uuid ? 'highlight' : ''}}">
+        <view class="grow">
+          <view class="name">{{item.name}}</view>
+          <view class="caption">排序 {{item.sort}}</view>
+        </view>
+        <button class="link" data-index="{{index}}" disabled="{{saving}}" bindtap="edit" aria-label="编辑{{item.name}}">编辑</button>
+        <button class="link more" data-index="{{index}}" disabled="{{saving}}" bindtap="more" aria-label="{{item.name}}更多操作">⋮</button>
+      </view>
+    </view>
+  </view>
+</page-state>
+<block wx:if="{{visible}}">
+  <view class="mask" bindtap="close"></view>
+  <view class="sheet" style="bottom: {{keyboard}}px">
+    <scroll-view scroll-y style="max-height: calc(95vh - {{keyboard}}px)">
+      <view class="editor">
+        <view class="handle"></view>
+        <view class="row space-between">
+          <view class="heading">{{categoryId ? '编辑分类' : '新建分类'}}</view>
+          <button class="link close" disabled="{{saving}}" bindtap="close" aria-label="关闭">×</button>
+        </view>
+        <view class="label">分类名称 <text class="required">*</text></view>
+        <input class="form-input" data-key="name" value="{{name}}" maxlength="64" placeholder="请输入分类名称"
+          disabled="{{saving}}" bindinput="input" adjust-position="{{false}}" bindfocus="inputFocus" bindblur="inputBlur" />
+        <view class="label">排序</view>
+        <view class="row stepper">
+          <button data-delta="-1" disabled="{{saving}}" bindtap="step" aria-label="减一">−</button>
+          <input class="grow" data-key="sort" value="{{sort}}" disabled="{{saving}}" bindinput="input"
+            adjust-position="{{false}}" bindfocus="inputFocus" bindblur="inputBlur" />
+          <button data-delta="1" disabled="{{saving}}" bindtap="step" aria-label="加一">＋</button>
+        </view>
+        <view class="caption">数值越小，排列越靠前</view>
+        <view wx:if="{{error}}" class="error">{{error}}</view>
+        <view class="row actions">
+          <button class="secondary-button" disabled="{{saving}}" bindtap="close">取消</button>
+          <button class="primary-button" disabled="{{saving}}" loading="{{saving}}" bindtap="save">{{categoryId ? '保存修改' : '创建分类'}}</button>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</block>
