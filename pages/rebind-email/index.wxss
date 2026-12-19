@@ -1,0 +1,66 @@
+.email-card,
+.email-form {
+  padding: 28rpx;
+}
+
+.email-label {
+  display: block;
+  font-size: 27rpx;
+  margin-bottom: 16rpx;
+}
+
+.email-current {
+  display: block;
+  font-size: 30rpx;
+  word-break: break-all;
+}
+
+.email-form {
+  margin-top: 26rpx;
+}
+
+.email-code-label {
+  margin-top: 30rpx;
+}
+
+.email-code-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.email-code-input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+}
+
+button.email-send {
+  flex: none;
+  width: 226rpx;
+  height: 88rpx;
+  margin: 0;
+  padding: 0 10rpx;
+  font-size: 26rpx;
+  line-height: 88rpx;
+}
+
+.email-error {
+  display: block;
+  color: #dc626e;
+  font-size: 26rpx;
+  margin-top: 20rpx;
+}
+
+.email-hint {
+  display: block;
+  margin: 22rpx 6rpx 0;
+  color: #777d89;
+  font-size: 25rpx;
+  line-height: 38rpx;
+}
+
+button.email-save {
+  width: 100%;
+  margin-top: 32rpx;
+}

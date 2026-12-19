@@ -1,0 +1,48 @@
+<app-shell selected="mine">
+  <view class="page-content">
+    <view class="card email-card">
+      <text class="muted email-label">当前登录邮箱</text>
+      <text class="email-current">{{currentEmail}}</text>
+    </view>
+
+    <view class="card email-form">
+      <text class="email-label">新邮箱</text>
+      <input
+        class="form-input"
+        value="{{email}}"
+        bindinput="onEmail"
+        maxlength="128"
+        disabled="{{sending || saving}}"
+        placeholder="请输入新邮箱"
+      />
+
+      <text class="email-label email-code-label">验证码</text>
+      <view class="email-code-row">
+        <input
+          class="form-input email-code-input"
+          value="{{code}}"
+          bindinput="onCode"
+          type="number"
+          maxlength="6"
+          disabled="{{sending || saving}}"
+          placeholder="6位验证码"
+        />
+        <button
+          class="secondary-button email-send"
+          bindtap="sendCode"
+          loading="{{sending}}"
+          disabled="{{sending || saving || countdown > 0}}"
+        >{{countdown > 0 ? countdown + '秒后重发' : '获取验证码'}}</button>
+      </view>
+      <text wx:if="{{error}}" class="email-error">{{error}}</text>
+    </view>
+
+    <text class="email-hint">验证码将发送至新邮箱。换绑成功后，请使用新邮箱登录。</text>
+    <button
+      class="primary-button email-save"
+      bindtap="save"
+      loading="{{saving}}"
+      disabled="{{sending || saving}}"
+    >{{saving ? '正在换绑' : '确认换绑'}}</button>
+  </view>
+</app-shell>
