@@ -1,0 +1,89 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 24rpx;
+}
+
+.profile-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 24rpx;
+}
+
+.profile-name {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 500;
+  line-height: 52rpx;
+}
+
+.profile-email {
+  display: block;
+  margin-top: 2rpx;
+  font-size: 26rpx;
+}
+
+.profile-name, .profile-email {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 26rpx 20rpx 34rpx;
+  row-gap: 36rpx;
+}
+
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx;
+  font-size: 28rpx;
+}
+
+.home-announcement {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 30rpx;
+  padding: 34rpx 26rpx;
+  position: relative;
+}
+
+.announcement-dot {
+  width: 14rpx;
+  height: 14rpx;
+  background: #6b7cf1;
+  border-radius: 50%;
+  margin: 13rpx 22rpx 0 0;
+  flex-shrink: 0;
+}
+
+.announcement-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.announcement-title {
+  display: block;
+  font-size: 28rpx;
+  padding-right: 40rpx;
+}
+
+.announcement-summary {
+  display: block;
+  margin-top: 18rpx;
+  font-size: 25rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.announcement-demo {
+  position: absolute;
+  top: 12rpx;
+  right: 14rpx;
+}

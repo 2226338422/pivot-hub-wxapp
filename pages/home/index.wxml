@@ -1,0 +1,28 @@
+<app-shell selected="home">
+  <page-state state="{{state}}" message="{{message}}" bind:retry="loadHome">
+    <view class="page-content">
+      <view wx:if="{{user}}" class="card profile-card">
+        <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+        <view wx:else class="avatar">{{avatarText}}</view>
+        <view class="profile-copy">
+          <text class="profile-name">{{user.nickname || user.email}}</text>
+          <text wx:if="{{user.nickname && user.email}}" class="muted profile-email">{{user.email}}</text>
+        </view>
+      </view>
+      <view class="section-heading">
+        <text class="section-title">快捷入口</text>
+      </view>
+      <view class="card shortcut-grid">
+        <view wx:for="{{shortcuts}}" wx:key="code" class="shortcut" data-code="{{item.code}}" bindtap="openShortcut">
+          <view class="icon-circle"><app-icon name="{{item.icon}}" color="primary" size="44" /></view>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+      <view class="card home-announcement">
+        <view class="announcement-dot"></view>
+        <view class="announcement-copy"><text class="announcement-title">系统公告：服务升级通知</text><text class="muted announcement-summary">平台将于本周六 22:00 进行例行维护…</text></view>
+        <text class="demo-badge announcement-demo">示例</text>
+      </view>
+    </view>
+  </page-state>
+</app-shell>
