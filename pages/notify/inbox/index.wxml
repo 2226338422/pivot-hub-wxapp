@@ -1,0 +1,129 @@
+<page-meta page-style="{{message ? 'overflow: hidden;' : ''}}" />
+<app-shell selected="functions">
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
+    <view class="page-content">
+      <view class="card query">
+        <view class="label">消息类型</view>
+        <multi-select
+          title="选择消息类型"
+          placeholder="全部类型（可多选）"
+          options="{{options}}"
+          value="{{messageTypes}}"
+          loading="{{optionsLoading}}"
+          error="{{optionsError}}"
+          bind:change="onTypes"
+          bind:retry="loadOptions"
+        />
+        <view wx:if="{{optionsError}}" class="retry" bindtap="loadOptions">{{optionsError}}，点击重试</view>
+        <view class="label">阅读状态</view>
+        <picker range="{{statuses}}" value="{{statusIndex}}" bindchange="onStatus">
+          <view class="form-input row space-between">
+            <text>{{statuses[statusIndex]}}</text>
+            <view class="chevron"></view>
+          </view>
+        </picker>
+        <view class="label">创建时间</view>
+        <view wx:for="{{dates}}" wx:key="key" class="row date-row">
+          <picker mode="date" value="{{item.date}}" data-index="{{index}}" bindchange="onDate">
+            <view class="form-input {{!item.date ? 'muted' : ''}}">{{item.date || item.label}}</view>
+          </picker>
+          <picker
+            mode="multiSelector"
+            range="{{timeRange}}"
+            value="{{item.clock}}"
+            disabled="{{!item.date}}"
+            data-index="{{index}}"
+            bindchange="onTime"
+          >
+            <view class="form-input {{!item.date ? 'muted' : ''}}">{{item.time}}</view>
+          </picker>
+          <button class="secondary-button" disabled="{{!item.date}}" data-index="{{index}}" bindtap="clearDate">清空</button>
+        </view>
+        <view class="row controls">
+          <button class="secondary-button" bindtap="reset">重置</button>
+          <button class="primary-button" bindtap="search">查询</button>
+        </view>
+        <view class="row controls">
+          <sort-controls fields="{{sortFields}}" value="{{sort}}" bind:change="onSort" />
+        </view>
+      </view>
+
+      <view class="card query">
+        <view>已选 {{selected.length}} 条</view>
+        <view class="row controls">
+          <button
+            class="secondary-button"
+            disabled="{{loading || !selected.length || !!marking || !!opening}}"
+            loading="{{marking === 'selected'}}"
+            bindtap="markSelected"
+          >批量设为已读</button>
+          <button
+            class="primary-button"
+            disabled="{{!!marking || !!opening}}"
+            loading="{{marking === 'all'}}"
+            bindtap="confirmAll"
+          >一键已读</button>
+        </view>
+      </view>
+      <view wx:if="{{loading}}" class="empty">正在加载…</view>
+      <view wx:elif="{{error}}" class="empty">
+        <view>{{error}}</view>
+        <button class="secondary-button" bindtap="reload">重新加载</button>
+      </view>
+      <view wx:elif="{{!items.length}}" class="empty">暂无站内信</view>
+      <block wx:else>
+        <view wx:for="{{items}}" wx:key="uuid" class="card entry">
+          <view class="row headline">
+            <view
+              class="row select"
+              data-index="{{index}}"
+              bindtap="toggle"
+              aria-role="checkbox"
+              aria-checked="{{item.selected}}"
+              aria-disabled="{{item.read || !!marking || !!opening}}"
+            >
+              <view class="box {{item.selected ? 'selected' : ''}} {{item.read ? 'disabled' : ''}}">
+                {{item.selected ? '✓' : ''}}
+              </view>
+              <text class="title">{{item.title}}</text>
+            </view>
+            <text class="status {{item.read ? 'read' : ''}}">{{item.read ? '已读' : '未读'}}</text>
+          </view>
+          <view class="meta">消息类型　{{item.typeName}}</view>
+          <view class="meta">创建时间　{{item.created}}</view>
+          <view class="actions">
+            <button
+              data-id="{{item.uuid}}"
+              loading="{{opening === item.uuid}}"
+              disabled="{{!!opening || !!marking}}"
+              bindtap="open"
+            >查看详情</button>
+          </view>
+        </view>
+        <pagination
+          page-num="{{pageNum}}"
+          page-size="{{pageSize}}"
+          total="{{total}}"
+          label="站内信"
+          bind:change="onPageChange"
+        />
+      </block>
+    </view>
+  </page-state>
+</app-shell>
+<root-portal wx:if="{{message}}">
+  <view class="mask" bindtap="close" catchtouchmove="preventScroll"></view>
+  <view class="sheet">
+    <view class="row space-between bar">
+      <text class="section-title">消息详情</text>
+      <button bindtap="close">关闭</button>
+    </view>
+    <scroll-view class="content" scroll-y>
+      <view class="detail">
+        <view class="title">{{message.title}}</view>
+        <view class="meta">{{message.created}}</view>
+        <text class="body" selectable>{{message.body}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</root-portal>
