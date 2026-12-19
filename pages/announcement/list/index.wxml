@@ -1,0 +1,58 @@
+<app-shell selected="functions">
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
+    <view class="page-content">
+      <view wx:if="{{latest}}" class="card latest">
+        <text class="badge">最新公告</text>
+        <text class="headline">{{latest.title}}</text>
+        <text class="time">{{latest.time}}</text>
+      </view>
+      <view class="card query">
+        <view class="controls">
+          <input class="form-input" placeholder="搜索公告标题" maxlength="200" value="{{title}}"
+            confirm-type="search" bindinput="onTitle" bindconfirm="search" />
+          <button class="primary-button" bindtap="search">查询</button>
+        </view>
+        <view class="controls">
+          <picker range="{{limits}}" value="{{limitIndex}}" bindchange="changeLimit">
+            <view class="choice">每批 {{limits[limitIndex]}} 条 ▾</view>
+          </picker>
+          <sort-controls fields="{{fields}}" value="{{sort}}" bind:change="changeSort" />
+        </view>
+      </view>
+
+      <view wx:for="{{items}}" wx:key="uuid" wx:for-index="row" class="card entry">
+        <view class="title">{{item.title}}</view>
+        <view class="body" selectable>{{item.content}}</view>
+        <block wx:if="{{item.images.length}}">
+          <view class="meta">图片 {{item.images.length}} 张</view>
+          <view class="gallery {{item.images.length === 1 ? 'single' : ''}}">
+            <block wx:for="{{item.images}}" wx:for-item="image" wx:key="id">
+              <image
+                wx:if="{{image.url}}"
+                src="{{image.url}}"
+                mode="aspectFill"
+                lazy-load
+                data-row="{{row}}"
+                data-image="{{index}}"
+                data-id="{{image.id}}"
+                bindtap="preview"
+                binderror="imageError"
+              />
+              <view wx:else class="missing">图片暂不可用</view>
+            </block>
+          </view>
+        </block>
+        <view class="meta">发布于 {{item.time}}</view>
+      </view>
+
+      <view wx:if="{{error}}" class="feedback">
+        <view>{{error}}</view>
+        <button class="secondary-button" bindtap="loadMore">重新加载</button>
+      </view>
+      <view wx:elif="{{loading}}" class="feedback">正在加载公告…</view>
+      <view wx:elif="{{!items.length}}" class="empty">暂无公告</view>
+      <button wx:elif="{{hasMore}}" class="secondary-button" bindtap="loadMore">加载更多</button>
+      <view wx:else class="feedback">已加载全部公告</view>
+    </view>
+  </page-state>
+</app-shell>
