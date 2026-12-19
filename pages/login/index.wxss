@@ -1,0 +1,88 @@
+.login-screen {
+  min-height: 100vh;
+  background: #fff;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.login-page {
+  padding: 0 44rpx 60rpx;
+}
+
+.login-brand {
+  padding: 100rpx 0 90rpx;
+  text-align: center;
+}
+
+.login-title {
+  display: block;
+  font-size: 62rpx;
+  font-weight: 600;
+  color: #6b7cf1;
+  letter-spacing: 4rpx;
+}
+
+.login-subtitle {
+  display: block;
+  color: #969aa4;
+  font-size: 28rpx;
+  margin-top: 22rpx;
+}
+
+.login-input {
+  height: 92rpx;
+  border: 2rpx solid #dfe3ef;
+  border-radius: 14rpx;
+  background: #fff;
+  box-sizing: border-box;
+  padding: 0 26rpx;
+  font-size: 28rpx;
+  width: 100%;
+}
+
+.login-placeholder {
+  color: #b8bdc9;
+}
+
+.code-row {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.code-input {
+  min-width: 0;
+  flex: 1;
+}
+
+.send-button {
+  width: 226rpx;
+  padding: 0;
+  margin: 0;
+  background: #6b7cf1;
+  border-radius: 14rpx;
+  color: #fff;
+  font-size: 26rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  flex-shrink: 0;
+}
+
+.send-button[disabled] {
+  background: #eceefc;
+  color: #8d96cd;
+}
+
+.login-submit {
+  margin-top: 60rpx;
+  width: 100%;
+}
+
+.login-error {
+  margin-top: 20rpx;
+  color: #dc626e;
+  background: #fff4f4;
+  padding: 16rpx 20rpx;
+  border-radius: 10rpx;
+  font-size: 25rpx;
+  line-height: 38rpx;
+}

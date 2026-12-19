@@ -1,0 +1,12 @@
+<view class="login-screen">
+  <view class="login-page">
+    <view class="login-brand"><text class="login-title">枢集</text><text class="login-subtitle">邮箱验证码登录</text></view>
+    <page-state wx:if="{{state !== 'ready'}}" state="{{state}}" message="{{error || '正在验证登录状态'}}" bind:retry="verifySession" />
+    <view wx:else class="login-form">
+      <input class="login-input" value="{{email}}" bindinput="onEmail" placeholder="请输入邮箱" type="text" maxlength="128" disabled="{{submitting}}" placeholder-class="login-placeholder" />
+      <view class="code-row"><input class="login-input code-input" value="{{code}}" bindinput="onCode" placeholder="6位验证码" type="number" maxlength="6" disabled="{{submitting}}" placeholder-class="login-placeholder" confirm-type="done" bindconfirm="submit" /><button class="send-button" loading="{{sending}}" disabled="{{sending || countdown > 0 || submitting}}" bindtap="sendCode">{{countdown > 0 ? countdown + '秒后重发' : '发送验证码'}}</button></view>
+      <view class="login-error" wx:if="{{error}}">{{error}}</view>
+      <button class="primary-button login-submit" loading="{{submitting}}" disabled="{{submitting || sending}}" bindtap="submit">登录</button>
+    </view>
+  </view>
+</view>
