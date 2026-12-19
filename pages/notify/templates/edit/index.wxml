@@ -1,0 +1,49 @@
+<page-state state="{{state}}" message="{{message}}" bindretry="retry">
+  <view class="page-content">
+    <view class="card form">
+      <view class="meta">消息类型</view>
+      <view class="section-title">{{name}}</view>
+      <view class="row space-between label">
+        <text>正文模板<text wx:if="{{!readonly}}" class="required"> *</text></text>
+        <text wx:if="{{!readonly}}" class="meta">{{bodyTemplate.length}} / 500</text>
+      </view>
+      <text wx:if="{{readonly}}" class="value" selectable>{{bodyTemplate}}</text>
+      <textarea
+        wx:else
+        class="form-input body"
+        value="{{bodyTemplate}}"
+        data-key="bodyTemplate"
+        bindinput="input"
+        disabled="{{saving}}"
+        maxlength="500"
+        placeholder="请输入正文模板"
+      />
+      <view class="row space-between label">
+        <text>单条明细模板</text>
+        <text wx:if="{{!readonly}}" class="meta">{{itemTemplate.length}} / 500</text>
+      </view>
+      <text wx:if="{{readonly}}" class="value" selectable>{{itemTemplate || '无明细模板'}}</text>
+      <textarea
+        wx:else
+        class="form-input detail"
+        value="{{itemTemplate}}"
+        data-key="itemTemplate"
+        bindinput="input"
+        disabled="{{saving}}"
+        maxlength="500"
+        placeholder="可留空"
+      />
+      <view wx:if="{{!readonly}}" class="meta hint">
+        占位符使用 {arg_1}、{arg_2} 等，正文模板和单条明细模板分别从 {arg_1} 开始编号。
+      </view>
+    </view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <button
+      wx:if="{{!readonly}}"
+      class="primary-button save"
+      disabled="{{!canSave || saving}}"
+      loading="{{saving}}"
+      bindtap="save"
+    >保存修改</button>
+  </view>
+</page-state>

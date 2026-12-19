@@ -1,0 +1,54 @@
+.form {
+  padding: 28rpx;
+  word-break: break-all;
+}
+
+.section-title {
+  margin-top: 8rpx;
+}
+
+.meta {
+  color: #777d89;
+  font-size: 25rpx;
+}
+
+.label {
+  border-top: 1rpx solid #eef0f6;
+  padding-top: 24rpx;
+  margin: 28rpx 0 16rpx;
+}
+
+.required,
+.error {
+  color: #c54a50;
+}
+
+.value {
+  display: block;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+.form-input {
+  padding: 18rpx 22rpx;
+  line-height: 44rpx;
+}
+
+.body {
+  height: 320rpx;
+}
+
+.detail {
+  height: 220rpx;
+}
+
+.hint,
+.error {
+  margin-top: 20rpx;
+  line-height: 1.6;
+}
+
+button.save {
+  width: 100%;
+  margin: 28rpx 0 calc(24rpx + env(safe-area-inset-bottom));
+}
