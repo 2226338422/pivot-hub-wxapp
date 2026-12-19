@@ -1,0 +1,145 @@
+<page-meta page-style="{{panel ? 'overflow: hidden;' : ''}}" />
+<app-shell selected="functions">
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
+    <view class="page-content">
+      <view class="row space-between">
+        <view class="row tabs">
+          <button class="{{!replay ? 'active' : ''}}" bindtap="live">实时</button>
+          <button class="{{replay ? 'active' : ''}}" bindtap="startReplay">历史回放</button>
+        </view>
+        <button class="refresh" loading="{{loading}}" disabled="{{loading}}" bindtap="refresh">刷新</button>
+      </view>
+      <view wx:if="{{replay}}" class="row card clock">
+        <text>北京时间</text>
+        <picker mode="date" value="{{date}}" end="{{today}}" bindchange="onDate">{{date}} ▾</picker>
+        <picker mode="time" value="{{time}}" bindchange="onTime">{{time}} ▾</picker>
+      </view>
+      <view wx:if="{{error}}" class="warning">
+        {{error}} {{ready ? '正在展示上次加载的数据。' : ''}}
+        <button class="refresh" bindtap="refresh">重新加载</button>
+      </view>
+      <view wx:if="{{info.stale}}" class="warning">上游数据暂未更新，当前展示最近一次获取的数据。</view>
+      <view class="card panel">
+        <view wx:if="{{storms.length}}" class="row space-between">
+          <view class="storm-count">共 <text class="count">{{storms.length}}</text> 个活跃台风</view>
+          <picker class="storm" range="{{storms}}" range-key="label" value="{{stormIndex}}" bindchange="selectStorm">
+            <view>{{storms[stormIndex].label}} ▾</view>
+          </picker>
+        </view>
+        <view wx:elif="{{loading}}" class="meta">正在获取活跃台风…</view>
+        <view wx:elif="{{!error}}" class="storm-count">
+          {{replay ? '所选时刻无活跃台风' : '当前暂无活跃台风'}}
+        </view>
+        <view wx:if="{{storms.length}}" class="meta">{{storms[stormIndex].basin || '海域未提供'}}</view>
+        <map
+          id="typhoon"
+          latitude="{{center.latitude}}"
+          longitude="{{center.longitude}}"
+          scale="{{scale}}"
+          markers="{{markers}}"
+          polyline="{{lines}}"
+          polygons="{{polygons}}"
+          include-points="{{fit}}"
+          bindmarkertap="marker"
+          bindcallouttap="marker"
+        />
+        <block wx:if="{{ready}}">
+          <view class="row layers">
+            <button class="{{enabled.observed ? 'active' : ''}}" data-key="observed" bindtap="toggle">
+              {{enabled.observed ? '✓ ' : ''}}实况路径
+            </button>
+            <button
+              class="{{enabled.forecast ? 'active' : ''}}"
+              disabled="{{!forecast.points.length}}"
+              data-key="forecast"
+              bindtap="toggle"
+            >{{enabled.forecast ? '✓ ' : ''}}预报路径</button>
+            <button
+              class="{{enabled.wind ? 'active' : ''}}"
+              disabled="{{!point || !point.circles.length}}"
+              data-key="wind"
+              bindtap="toggle"
+            >{{enabled.wind ? '✓ ' : ''}}风圈</button>
+          </view>
+          <view class="row space-between">
+            <text class="meta">点击实况点查看当时详情</text>
+            <button class="refresh" bindtap="fitMap">适配视野</button>
+          </view>
+        </block>
+        <view wx:elif="{{loading && storms.length}}" class="meta">正在获取台风详情…</view>
+      </view>
+
+      <view wx:if="{{ready}}" class="card panel">
+        <block wx:if="{{point}}">
+          <view class="row space-between">
+            <text class="section-title">所选实况</text>
+            <picker range="{{times}}" value="{{index}}" bindchange="onObservation">
+              <view class="time">{{point.time}} ▾</view>
+            </picker>
+          </view>
+          <view class="meta">{{point.level}} · 北京时间</view>
+          <view class="metrics">
+            <view><text>中心风速</text>{{point.wind}}</view>
+            <view><text>中心气压</text>{{point.pressure}}</view>
+            <view><text>移动速度</text>{{point.speed}}</view>
+            <view><text>移动方向</text>{{point.direction}}</view>
+          </view>
+          <view class="meta">WGS84　经度 {{point.longitude}}　纬度 {{point.latitude}}</view>
+        </block>
+        <view wx:else class="meta">暂无实况数据</view>
+        <view class="row links">
+          <button data-panel="wind" bindtap="open">风圈半径 ›</button>
+          <button data-panel="forecast" bindtap="open">预报路径 ›</button>
+        </view>
+      </view>
+      <view wx:if="{{info}}" class="source">
+        <view class="row space-between">
+          <text>数据来源　{{info.source}}</text>
+          <button wx:if="{{info.url}}" class="refresh" bindtap="copySource">复制链接</button>
+        </view>
+        <view>源更新　{{info.updated}}</view>
+        <view>获取时间　{{info.fetched}}</view>
+        <view>{{replay ? '历史回放已暂停自动刷新' : '实时模式每分钟刷新'}} · 北京时间</view>
+        <view>预报仅供参考，请以官方气象部门最新发布为准。</view>
+      </view>
+    </view>
+  </page-state>
+</app-shell>
+<root-portal wx:if="{{panel}}">
+  <view class="mask" bindtap="close" catchtouchmove="preventScroll"></view>
+  <view class="sheet">
+    <view class="row space-between bar">
+      <text class="section-title">{{panel === 'wind' ? '风圈半径（km）' : '预报路径'}}</text>
+      <button bindtap="close">关闭</button>
+    </view>
+    <scroll-view class="content" scroll-y>
+      <block wx:if="{{panel === 'wind'}}">
+        <view wx:if="{{!point || !point.circles.length}}" class="empty">所选实况暂无风圈数据</view>
+        <block wx:else>
+          <view class="meta">{{point.time}}（北京时间）</view>
+          <view class="grid header">
+            <text>等级</text><text>东北</text><text>东南</text><text>西南</text><text>西北</text>
+          </view>
+          <view wx:for="{{point.circles}}" wx:key="level" class="grid">
+            <text>{{item.level}}级</text>
+            <text wx:for="{{item.values}}" wx:for-item="radius" wx:key="index">{{radius}}</text>
+          </view>
+        </block>
+      </block>
+      <block wx:else>
+        <view wx:if="{{!forecast.points.length}}" class="empty">暂无预报数据</view>
+        <block wx:else>
+          <view class="meta">{{forecast.agency}}</view>
+          <view class="meta">发布　{{forecast.issued}}　北京时间</view>
+          <view class="meta">更新　{{forecast.updated}}　北京时间</view>
+          <view class="grid forecast header">
+            <text>预报时间</text><text>强度</text><text>风速 m/s</text>
+          </view>
+          <view wx:for="{{forecast.points}}" wx:key="index" class="grid forecast">
+            <text>{{item.time}}</text><text>{{item.level}}</text><text>{{item.speed}}</text>
+          </view>
+        </block>
+      </block>
+    </scroll-view>
+  </view>
+</root-portal>
