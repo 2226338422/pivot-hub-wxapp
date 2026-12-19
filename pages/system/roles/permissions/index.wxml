@@ -1,0 +1,40 @@
+<page-state state="{{state}}" message="{{message}}" bindretry="retry">
+  <view class="page-content">
+    <view class="row tree-header">
+      <view class="section-title">{{name}}</view>
+      <view wx:if="{{canExpand || canCollapse}}" class="row tree-actions">
+        <button disabled="{{!canExpand}}" data-action="expand" bindtap="setAllExpanded">全部展开</button>
+        <button disabled="{{!canCollapse}}" data-action="collapse" bindtap="setAllExpanded">全部收起</button>
+      </view>
+    </view>
+    <view wx:if="{{!readonly}}" class="hint">勾选父菜单会同步选择可用子菜单，横线表示部分选中。</view>
+    <view class="card tree">
+      <view wx:if="{{!rows.length}}" class="hint">暂无菜单</view>
+      <view
+        wx:for="{{rows}}"
+        wx:key="id"
+        class="row node {{item.disabled ? 'muted' : ''}}"
+        style="padding-left: {{item.depth * 36}}rpx"
+      >
+        <view class="row option" data-id="{{item.id}}" bindtap="toggle">
+          <view class="box {{item.checked || item.partial ? 'selected' : ''}}">
+            {{item.partial ? '−' : item.checked ? '✓' : ''}}
+          </view>
+          <text class="name">{{item.name}}</text>
+          <text wx:if="{{item.disabled}}" class="pill">已禁用</text>
+        </view>
+        <view wx:if="{{item.branch}}" class="expand" data-id="{{item.id}}" bindtap="expand">
+          <view class="chevron {{item.expanded ? 'down' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <button
+      wx:if="{{!readonly && rows.length}}"
+      class="primary-button save"
+      loading="{{saving}}"
+      disabled="{{saving}}"
+      bindtap="save"
+    >保存权限</button>
+  </view>
+</page-state>
