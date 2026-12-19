@@ -1,0 +1,33 @@
+<button class="trigger" bindtap="open" disabled="{{disabled}}" aria-label="设置排序">
+  {{summary || '排序'}}
+</button>
+<root-portal wx:if="{{visible}}">
+  <view class="mask" bindtap="close" catchtouchmove="preventScroll"></view>
+  <view class="sheet">
+    <view class="bar">
+      <button class="cancel" bindtap="close">取消</button>
+      <text class="heading">排序设置</text>
+      <button class="confirm" bindtap="confirm">确定</button>
+    </view>
+    <scroll-view scroll-y class="options">
+      <view wx:for="{{rows}}" wx:key="key" class="field">
+        <text class="label">{{item.label}}</text>
+        <button
+          wx:if="{{!item.required}}"
+          class="choice {{item.order === null ? 'active' : ''}}"
+          data-index="{{index}}" data-order="none" bindtap="select"
+        >不限</button>
+        <button
+          class="choice {{item.order === 0 ? 'active' : ''}}"
+          data-index="{{index}}" data-order="0" bindtap="select"
+        >倒序</button>
+        <button
+          class="choice {{item.order === 1 ? 'active' : ''}}"
+          data-index="{{index}}" data-order="1" bindtap="select"
+        >升序</button>
+      </view>
+      <view wx:if="{{rows.length > 1}}" class="priority">优先级：{{priority}}</view>
+    </scroll-view>
+    <button class="reset" bindtap="reset">重置排序</button>
+  </view>
+</root-portal>
