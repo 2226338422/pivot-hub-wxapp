@@ -1,0 +1,80 @@
+<app-shell selected="mine">
+  <page-state state="{{state}}" message="{{error}}" bind:retry="loadProfile">
+    <view class="page-content">
+      <view class="card profile-form">
+        <view class="profile-avatar-row">
+          <text>头像</text>
+          <button
+            class="avatar-picker"
+            open-type="chooseAvatar"
+            bindchooseavatar="chooseAvatar"
+            disabled="{{saving || checkingAvatar}}"
+            aria-label="更换头像"
+          >
+            <image
+              wx:if="{{avatar}}"
+              class="avatar"
+              src="{{avatar}}"
+              mode="aspectFill"
+              binderror="onAvatarError"
+            />
+            <view wx:else class="avatar">{{avatarText}}</view>
+            <view class="chevron"></view>
+          </button>
+        </view>
+
+        <view class="profile-field">
+          <text class="field-label">昵称</text>
+          <input
+            class="form-input"
+            value="{{nickname}}"
+            maxlength="32"
+            disabled="{{saving}}"
+            bindinput="onNickname"
+            placeholder="请输入昵称"
+          />
+        </view>
+
+        <view class="profile-field">
+          <text class="field-label">所在省份（可多选）</text>
+          <multi-select
+            title="选择省份"
+            placeholder="请选择所在省份"
+            options="{{provinceOptions}}"
+            value="{{provinceCodes}}"
+            loading="{{provinceLoading}}"
+            error="{{provinceError}}"
+            disabled="{{saving}}"
+            bind:change="onProvince"
+            bind:retry="loadProvinces"
+          />
+          <text wx:if="{{provinceError}}" class="province-error" bindtap="loadProvinces">
+            省份加载失败，点击重试
+          </text>
+        </view>
+
+        <view class="profile-field">
+          <text class="field-label">个人简介</text>
+          <view class="remark-box">
+            <textarea
+              class="profile-remark"
+              value="{{remark}}"
+              maxlength="200"
+              disabled="{{saving}}"
+              bindinput="onRemark"
+              placeholder="简单介绍一下自己"
+            />
+            <text class="remark-count">{{remark.length}}/200</text>
+          </view>
+        </view>
+      </view>
+
+      <button
+        class="primary-button form-save"
+        loading="{{saving}}"
+        disabled="{{!dirty || saving || checkingAvatar}}"
+        bindtap="save"
+      >{{saving ? '正在保存' : '保存修改'}}</button>
+    </view>
+  </page-state>
+</app-shell>
