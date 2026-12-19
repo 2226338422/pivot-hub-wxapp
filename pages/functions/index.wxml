@@ -1,0 +1,26 @@
+<app-shell selected="functions">
+  <page-state
+    state="{{state}}"
+    message="{{message}}"
+    bindretry="retry"
+  >
+    <view class="page-content">
+      <view class="card menu-list">
+        <view
+          wx:for="{{groups}}"
+          wx:key="uuid"
+          class="menu-row"
+          data-uuid="{{item.uuid}}"
+          bindtap="openGroup"
+        >
+          <app-icon name="{{item.icon}}" size="46" />
+          <view class="menu-label">
+            <text class="menu-title">{{item.menuName}}</text>
+            <text class="muted menu-description">{{item.children.length ? item.count + ' 个子功能' : '打开功能'}}</text>
+          </view>
+          <view class="chevron"></view>
+        </view>
+      </view>
+    </view>
+  </page-state>
+</app-shell>
