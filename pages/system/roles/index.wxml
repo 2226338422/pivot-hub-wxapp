@@ -1,0 +1,68 @@
+<app-shell selected="functions">
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
+    <view class="page-content">
+      <button class="primary-button create" bindtap="edit">＋ 新增角色</button>
+      <view class="card query">
+        <input
+          class="form-input"
+          placeholder="请输入角色名称"
+          value="{{name}}"
+          data-key="name"
+          bindinput="input"
+          confirm-type="search"
+          bindconfirm="search"
+        />
+        <input
+          class="form-input"
+          placeholder="请输入角色编码"
+          value="{{code}}"
+          data-key="code"
+          bindinput="input"
+          confirm-type="search"
+          bindconfirm="search"
+        />
+        <view class="controls">
+          <button class="secondary-button" bindtap="reset">重置</button>
+          <button class="primary-button" bindtap="search">查询</button>
+        </view>
+      </view>
+      <view wx:if="{{loading}}" class="empty">正在加载…</view>
+      <view wx:elif="{{error}}" class="empty">
+        <view>{{error}}</view>
+        <button class="secondary-button" bindtap="reload">重新加载</button>
+      </view>
+      <view wx:elif="{{!items.length}}" class="empty">暂无角色</view>
+      <block wx:else>
+        <view wx:for="{{items}}" wx:key="uuid" class="card entry">
+          <view class="row">
+            <text class="title">{{item.name}}</text>
+            <text wx:if="{{item.defa === 1}}" class="status">默认</text>
+          </view>
+          <view class="meta">角色编码　{{item.code}}</view>
+          <view class="meta">排序　{{item.sort}}</view>
+          <view class="meta">备注　{{item.remark || '—'}}</view>
+          <view class="meta">更新时间　{{item.updated}}</view>
+          <view class="actions">
+            <button data-id="{{item.uuid}}" bindtap="edit">编辑</button>
+            <button data-id="{{item.uuid}}" data-mode="view" bindtap="permissions">查看权限</button>
+            <button data-id="{{item.uuid}}" data-mode="edit" bindtap="permissions">修改权限</button>
+            <button
+              class="remove"
+              data-index="{{index}}"
+              disabled="{{item.defa === 1 || !!deleting}}"
+              loading="{{deleting === item.uuid}}"
+              bindtap="remove"
+            >删除</button>
+          </view>
+        </view>
+        <pagination
+          page-num="{{pageNum}}"
+          page-size="{{pageSize}}"
+          total="{{total}}"
+          label="角色"
+          bind:change="onPageChange"
+        />
+      </block>
+    </view>
+  </page-state>
+</app-shell>
