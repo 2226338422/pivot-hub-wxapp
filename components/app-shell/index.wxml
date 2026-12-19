@@ -1,0 +1,6 @@
+<view class="app-shell {{white ? 'app-shell-white' : ''}}">
+  <view class="app-shell-content">
+    <slot />
+  </view>
+  <bottom-nav selected="{{selected}}" />
+</view>
