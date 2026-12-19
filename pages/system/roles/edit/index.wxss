@@ -1,0 +1,34 @@
+.form {
+  padding: 28rpx;
+}
+
+.label {
+  margin-bottom: 14rpx;
+  font-weight: 500;
+}
+
+.label:not(:first-child) {
+  margin-top: 28rpx;
+}
+
+.hint {
+  font-size: 24rpx;
+  font-weight: 400;
+  color: #777d89;
+}
+
+.remark {
+  padding: 18rpx 22rpx;
+  height: 200rpx;
+  line-height: 42rpx;
+}
+
+.error {
+  margin-top: 20rpx;
+  color: #c54a50;
+}
+
+button.save {
+  margin: 28rpx 0 calc(24rpx + env(safe-area-inset-bottom));
+  width: 100%;
+}
