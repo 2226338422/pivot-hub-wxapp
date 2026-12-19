@@ -1,0 +1,23 @@
+<app-shell selected="functions">
+  <page-state
+    state="{{state}}"
+    message="{{message}}"
+    bindretry="retry"
+  >
+    <view class="page-content">
+      <view class="card group-list">
+        <view
+          wx:for="{{children}}"
+          wx:key="uuid"
+          class="group-row"
+          data-code="{{item.code}}"
+          bindtap="openFeature"
+        >
+          <app-icon name="{{item.icon}}" size="44" />
+          <text class="group-name">{{item.menuName}}</text>
+          <view class="chevron"></view>
+        </view>
+      </view>
+    </view>
+  </page-state>
+</app-shell>

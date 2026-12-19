@@ -1,0 +1,22 @@
+.group-list {
+  overflow: hidden;
+}
+
+.group-row {
+  min-height: 114rpx;
+  padding: 24rpx 26rpx;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  border-bottom: 1rpx solid #f0f1f6;
+}
+
+.group-row:last-child {
+  border-bottom: 0;
+}
+
+.group-name {
+  flex: 1;
+  font-size: 32rpx;
+  margin-left: 28rpx;
+}
