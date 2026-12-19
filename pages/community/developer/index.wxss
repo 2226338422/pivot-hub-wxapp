@@ -1,0 +1,81 @@
+.community-card {
+  padding: 32rpx;
+}
+
+.community-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #30343b;
+}
+
+.community-summary {
+  margin-top: 16rpx;
+  color: #626b7c;
+  font-size: 28rpx;
+}
+
+.community-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96rpx 0 80rpx;
+  color: #858d9b;
+  font-size: 26rpx;
+}
+
+.empty-box {
+  position: relative;
+  width: 152rpx;
+  height: 136rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-box::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #f5f6f9;
+}
+
+.box-lid {
+  position: absolute;
+  left: 28rpx;
+  top: 6rpx;
+  width: 86rpx;
+  height: 58rpx;
+  transform: rotate(24deg);
+  background: linear-gradient(90deg, #f5f6f8 30%, #e9ebef 30%);
+}
+
+.box-body {
+  position: absolute;
+  left: 24rpx;
+  bottom: 8rpx;
+  width: 104rpx;
+  height: 66rpx;
+  background: linear-gradient(90deg, #f1f2f5 70%, #dfe2e9 70%);
+}
+
+.box-body::before,
+.box-body::after {
+  content: "";
+  position: absolute;
+  height: 24rpx;
+}
+
+.box-body::before {
+  left: -8rpx;
+  width: 73rpx;
+  transform: skewX(-34deg);
+  background: #e6e8ee;
+}
+
+.box-body::after {
+  right: -8rpx;
+  width: 31rpx;
+  transform: skewX(34deg);
+  background: #f6f7fa;
+}
