@@ -1,0 +1,25 @@
+<slot wx:if="{{state === 'ready'}}" />
+<view wx:else class="page-state">
+  <view wx:if="{{state === 'loading'}}" class="page-state-spinner"></view>
+  <view wx:else class="page-state-symbol">
+    <app-icon
+      name="{{state === 'denied' ? 'icon-user' : 'icon-grid'}}"
+      color="primary"
+      size="52"
+    />
+  </view>
+
+  <text class="page-state-title">{{state === 'loading' ? '正在加载'
+    : state === 'denied' ? '暂无访问权限'
+    : state === 'empty' ? '暂无可用功能'
+    : '加载失败'}}</text>
+  <text class="page-state-message">{{message || (state === 'loading' ? '请稍候…'
+    : state === 'empty' ? '获得功能权限后，会在这里显示'
+    : '请稍后重试')}}</text>
+
+  <button
+    wx:if="{{state !== 'loading'}}"
+    class="secondary-button page-state-button"
+    bindtap="retry"
+  >重新加载</button>
+</view>

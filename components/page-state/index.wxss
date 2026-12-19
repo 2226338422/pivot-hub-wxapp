@@ -1,0 +1,53 @@
+.page-state {
+  padding: 112rpx 48rpx;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.page-state-symbol {
+  width: 112rpx;
+  height: 112rpx;
+  background: #eeedff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 28rpx;
+}
+
+.page-state-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #363a43;
+}
+
+.page-state-message {
+  font-size: 26rpx;
+  line-height: 42rpx;
+  color: #9599a3;
+  margin-top: 16rpx;
+  word-break: break-all;
+}
+
+.page-state-button {
+  margin-top: 36rpx;
+  min-width: 220rpx;
+}
+
+.page-state-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 5rpx solid #e5e8fc;
+  border-top-color: #6b7cf1;
+  border-radius: 50%;
+  margin-bottom: 32rpx;
+  animation: spin .85s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
