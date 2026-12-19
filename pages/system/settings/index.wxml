@@ -1,0 +1,94 @@
+<app-shell selected="functions">
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
+    <view class="page-content">
+      <view wx:if="{{!fields.length}}" class="empty">暂无有权查看的系统设置</view>
+      <view wx:else class="card settings">
+        <view wx:for="{{fields}}" wx:key="uuid" class="field">
+          <view class="row space-between">
+            <text class="name">{{item.name}}</text>
+            <switch
+              wx:if="{{item.type === 2}}"
+              color="#6b7cf1"
+              checked="{{item.value === 'true'}}"
+              disabled="{{saving}}"
+              data-index="{{index}}"
+              bindchange="change"
+            />
+            <text wx:elif="{{!item.editable}}" class="pill">只读</text>
+          </view>
+          <view wx:if="{{item.type === 3}}" class="row stepper">
+            <button
+              disabled="{{saving || (item.value !== '' && item.value <= item.min)}}"
+              data-action="step"
+              data-index="{{index}}"
+              data-step="-1"
+              bindtap="change"
+            >−</button>
+            <input
+              class="form-input number"
+              value="{{item.value}}"
+              disabled="{{saving}}"
+              data-index="{{index}}"
+              bindinput="change"
+            />
+            <button
+              disabled="{{saving || item.value >= 2147483647}}"
+              data-action="step"
+              data-index="{{index}}"
+              data-step="1"
+              bindtap="change"
+            >＋</button>
+            <text wx:if="{{item.interval}}">天</text>
+          </view>
+          <block wx:elif="{{item.type === 7}}">
+            <view class="row date-time">
+              <picker
+                mode="date"
+                value="{{item.date}}"
+                disabled="{{saving}}"
+                data-index="{{index}}"
+                data-action="date"
+                bindchange="change"
+              >
+                <view class="form-input">{{item.date || '选择日期'}}</view>
+              </picker>
+              <picker
+                mode="multiSelector"
+                range="{{timeRange}}"
+                value="{{item.clock}}"
+                disabled="{{saving || !item.date}}"
+                data-index="{{index}}"
+                data-action="time"
+                bindchange="change"
+              >
+                <view class="form-input {{!item.date ? 'muted' : ''}}">{{item.time || '时分秒'}}</view>
+              </picker>
+              <button disabled="{{saving || !item.value}}" data-action="clear" data-index="{{index}}" bindtap="change">清空</button>
+            </view>
+            <view class="hint">北京时间，留空使用任务实际执行时间</view>
+          </block>
+          <input
+            wx:elif="{{item.type === 1 || item.type === 4}}"
+            class="form-input value"
+            maxlength="-1"
+            value="{{item.value}}"
+            disabled="{{saving}}"
+            placeholder="{{item.type === 4 ? '请输入小数' : '请输入配置内容'}}"
+            data-index="{{index}}"
+            bindinput="change"
+          />
+          <view wx:elif="{{!item.editable}}" class="hint">{{item.display}}</view>
+          <view wx:if="{{item.error}}" class="error">{{item.error}}</view>
+        </view>
+      </view>
+      <view wx:if="{{error}}" class="error">{{error}}</view>
+      <button
+        wx:if="{{editable}}"
+        class="primary-button save"
+        disabled="{{saving || !canSave}}"
+        loading="{{saving}}"
+        bindtap="save"
+      >保存修改</button>
+    </view>
+  </page-state>
+</app-shell>
