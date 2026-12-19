@@ -1,0 +1,35 @@
+<app-shell selected="functions">
+  <page-state state="{{state}}" message="{{message}}" bindretry="retry">
+    <view wx:if="{{article}}" class="page-content">
+      <view class="card article">
+        <view class="heading">
+          <text class="title" selectable>{{article.title}}</text>
+          <text class="status status-{{article.status}}">{{statusName}}</text>
+        </view>
+        <text class="content" selectable>{{article.content}}</text>
+        <block wx:if="{{images.length}}">
+          <view class="meta">图片 {{images.length}} 张</view>
+          <view class="gallery {{images.length === 1 ? 'single' : ''}}">
+            <block wx:for="{{images}}" wx:key="id">
+              <image
+                wx:if="{{item.url}}"
+                class="attachment"
+                src="{{item.url}}"
+                mode="aspectFill"
+                data-index="{{index}}"
+                data-url="{{item.url}}"
+                bindtap="preview"
+                binderror="imageError"
+              />
+              <view wx:else class="missing">图片暂不可用</view>
+            </block>
+          </view>
+        </block>
+        <view class="meta footer">
+          <text>{{article.publisherName || '系统'}}</text>
+          <text>{{article.publishTime ? '发布于' : '创建于'}} {{time}}</text>
+        </view>
+      </view>
+    </view>
+  </page-state>
+</app-shell>

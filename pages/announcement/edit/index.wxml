@@ -1,0 +1,67 @@
+<app-shell selected="functions">
+  <page-state state="{{state}}" message="{{message}}" bindretry="retry">
+    <view class="page-content">
+      <view class="card form">
+        <view class="label">
+          <text>公告标题</text>
+          <text class="hint">{{title.length}}/20</text>
+        </view>
+        <input
+          class="form-input"
+          value="{{title}}"
+          maxlength="20"
+          disabled="{{saving}}"
+          placeholder="请输入公告标题"
+          bindinput="onTitle"
+        />
+        <view class="label">
+          <text>公告正文</text>
+          <text class="hint">{{content.length}}/500</text>
+        </view>
+        <textarea
+          class="form-input content"
+          value="{{content}}"
+          maxlength="500"
+          disabled="{{saving}}"
+          placeholder="请输入公告正文"
+          bindinput="onContent"
+        />
+        <view class="label">
+          <text>公告图片</text>
+          <text class="hint">{{images.length}}/{{maxImages}}</text>
+        </view>
+        <view class="hint">支持 JPG、PNG、WebP，单张不超过 5 MB。图片按下方顺序展示。</view>
+        <view class="image-row" wx:for="{{images}}" wx:key="key">
+          <image
+            wx:if="{{item.url}}"
+            class="thumb"
+            src="{{item.url}}"
+            mode="aspectFill"
+            data-url="{{item.url}}"
+            data-key="{{item.key}}"
+            bindtap="preview"
+            binderror="imageError"
+          />
+          <view wx:else class="thumb missing">无法预览</view>
+          <button data-index="{{index}}" data-step="-1" disabled="{{saving || choosing || index === 0}}" bindtap="changeImage">上移</button>
+          <button data-index="{{index}}" data-step="1" disabled="{{saving || choosing || index === images.length - 1}}" bindtap="changeImage">下移</button>
+          <button class="remove" data-index="{{index}}" data-step="remove" disabled="{{saving || choosing}}" bindtap="changeImage">移除</button>
+        </view>
+        <button
+          wx:if="{{images.length < maxImages}}"
+          class="secondary-button add"
+          disabled="{{choosing || saving}}"
+          loading="{{choosing}}"
+          bindtap="chooseImages"
+        >＋ 添加图片</button>
+      </view>
+      <view wx:if="{{error}}" class="error">{{error}}</view>
+      <button
+        class="primary-button save"
+        disabled="{{saving || choosing}}"
+        loading="{{saving}}"
+        bindtap="save"
+      >{{saving ? progress : '保存草稿'}}</button>
+    </view>
+  </page-state>
+</app-shell>

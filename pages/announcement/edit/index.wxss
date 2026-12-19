@@ -1,0 +1,82 @@
+.form {
+  padding: 28rpx;
+}
+
+.label,
+.image-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  margin: 30rpx 0 14rpx;
+  font-size: 29rpx;
+  font-weight: 500;
+}
+
+.label:first-child {
+  margin-top: 0;
+}
+
+.hint {
+  color: #777d89;
+  font-size: 24rpx;
+  font-weight: 400;
+}
+
+.content {
+  box-sizing: border-box;
+  padding: 22rpx;
+  height: 320rpx;
+  line-height: 44rpx;
+}
+
+.image-row {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #eef0f6;
+}
+
+.thumb {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 14rpx;
+  background: #f4f6fa;
+}
+
+.missing {
+  color: #777d89;
+  font-size: 23rpx;
+  line-height: 128rpx;
+  text-align: center;
+}
+
+.image-row button {
+  width: auto;
+  margin: 0;
+  padding: 0 12rpx;
+  color: #5365d8;
+  background: transparent;
+  font-size: 26rpx;
+  line-height: 80rpx;
+}
+
+.image-row .remove {
+  color: #c54a50;
+}
+
+.image-row button[disabled] {
+  color: #a4abbb;
+}
+
+button.add,
+button.save {
+  margin-top: 26rpx;
+  width: 100%;
+}
+
+.error {
+  margin: 22rpx 0;
+  color: #c54a50;
+  font-size: 26rpx;
+}
