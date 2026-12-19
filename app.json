@@ -1,15 +1,65 @@
 {
   "pages": [
-    "pages/index/index",
-    "pages/logs/logs"
+    "pages/login/index",
+    "pages/home/index",
+    "pages/functions/index",
+    "pages/functions/group/index",
+    "pages/mine/index",
+    "pages/profile/index",
+    "pages/rebind-email/index",
+    "pages/about/index",
+    "pages/community/developer/index",
+    "pages/community/public/index",
+    "pages/system/roles/index",
+    "pages/system/roles/edit/index",
+    "pages/system/roles/permissions/index",
+    "pages/system/settings/index",
+    "pages/system/scheduled-tasks/index",
+    "pages/system/scheduled-tasks/runs/index",
+    "pages/map/favorites/index",
+    "pages/map/favorites/theme/index",
+    "pages/map/favorites/category/index",
+    "pages/map/favorites/edit/index",
+    "pages/map/typhoon/index",
+    "pages/notify/settings/index",
+    "pages/notify/subscriptions/index",
+    "pages/notify/templates/index",
+    "pages/notify/templates/edit/index",
+    "pages/notify/inbox/index",
+    "pages/announcement/list/index",
+    "pages/announcement/manage/index",
+    "pages/announcement/detail/index",
+    "pages/announcement/edit/index",
+    "pages/life/todo/index",
+    "pages/life/ledger/index",
+    "pages/life/weather/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "Weixin",
-    "navigationBarBackgroundColor": "#ffffff"
+    "navigationBarTitleText": "枢集",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f7f8fa",
+    "backgroundTextStyle": "dark"
+  },
+  "usingComponents": {
+    "app-shell": "/components/app-shell/index",
+    "app-icon": "/components/app-icon/index",
+    "page-state": "/components/page-state/index",
+    "multi-select": "/components/multi-select/index",
+    "pagination": "/components/pagination/index",
+    "sort-controls": "/components/sort-controls/index",
+    "address-search": "/components/address-search/index"
   },
   "style": "v2",
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",
-  "lazyCodeLoading": "requiredComponents"
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于在地图上显示当前位置、选择收藏地点和规划路线"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ]
 }
