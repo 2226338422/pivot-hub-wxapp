@@ -1,0 +1,63 @@
+<page-meta page-style="{{detailId ? 'overflow: hidden;' : ''}}" />
+<page-state state="{{state}}" message="{{message}}" bindretry="retry">
+  <view class="page-content">
+    <view class="heading">{{name}}</view>
+    <view wx:if="{{loading}}" class="empty">正在加载…</view>
+    <view wx:elif="{{error}}" class="empty">
+      <view>{{error}}</view>
+      <button class="secondary-button" bindtap="reload">重新加载</button>
+    </view>
+    <view wx:elif="{{!items.length}}" class="empty">暂无执行记录</view>
+    <block wx:else>
+      <view wx:for="{{items}}" wx:key="uuid" class="card entry">
+        <view class="row">
+          <text class="title">执行状态</text>
+          <text class="status status-{{item.status}}">{{item.result}}</text>
+        </view>
+        <view class="meta">开始时间　{{item.started}}</view>
+        <view class="meta">结束时间　{{item.finished}}</view>
+        <view class="meta">执行结果　{{item.summary}}</view>
+        <view class="actions">
+          <button data-id="{{item.uuid}}" bindtap="openDetail">查看详情</button>
+        </view>
+      </view>
+      <pagination
+        page-num="{{pageNum}}"
+        page-size="{{pageSize}}"
+        total="{{total}}"
+        label="执行记录"
+        bind:change="onPageChange"
+      />
+    </block>
+  </view>
+</page-state>
+<root-portal wx:if="{{detailId}}">
+  <view class="mask" bindtap="closeDetail" catchtouchmove="preventScroll"></view>
+  <view class="sheet">
+    <view class="row space-between bar">
+      <text class="title">执行记录详情</text>
+      <button bindtap="closeDetail">关闭</button>
+    </view>
+    <scroll-view scroll-y class="content">
+      <view wx:if="{{detailError}}" class="empty">
+        <view>{{detailError}}</view>
+        <button class="secondary-button" bindtap="retryDetail">重新加载</button>
+      </view>
+      <view wx:elif="{{!detail}}" class="empty">正在加载详情…</view>
+      <view wx:else class="detail">
+        <view class="row space-between">
+          <text>执行状态</text>
+          <text class="status status-{{detail.status}}">{{detail.result}}</text>
+        </view>
+        <view class="meta">开始时间　{{detail.started}}</view>
+        <view class="meta">结束时间　{{detail.finished}}</view>
+        <view class="label">执行结果</view>
+        <text selectable>{{detail.summary}}</text>
+        <view class="label">失败原因</view>
+        <text selectable>{{detail.reason}}</text>
+        <view class="label">结果明细</view>
+        <text class="json" selectable>{{detail.json}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</root-portal>

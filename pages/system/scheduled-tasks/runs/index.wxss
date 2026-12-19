@@ -1,0 +1,77 @@
+@import "../index.wxss";
+
+.heading {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 24rpx;
+  word-break: break-all;
+}
+
+.status-0 {
+  background: #eeefff;
+  color: #5264cc;
+}
+
+.status-2 {
+  background: #fff0ee;
+  color: #c54a50;
+}
+
+.sheet,
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 300;
+}
+
+.mask {
+  top: 0;
+  background: rgba(23, 29, 50, .38);
+}
+
+.sheet {
+  z-index: 301;
+  background: #fff;
+  padding: 0 30rpx calc(24rpx + env(safe-area-inset-bottom));
+  border-radius: 32rpx 32rpx 0 0;
+}
+
+.bar {
+  border-bottom: 1rpx solid #eef0f6;
+}
+
+.bar button {
+  width: auto;
+  margin: 0;
+  padding: 0 8rpx;
+  line-height: 100rpx;
+  font-size: 28rpx;
+  color: #5264cc;
+  background: transparent;
+}
+
+.content {
+  height: 58vh;
+}
+
+.detail {
+  padding: 24rpx 0;
+  word-break: break-all;
+}
+
+.label {
+  margin: 28rpx 0 10rpx;
+  font-weight: 600;
+}
+
+.json {
+  display: block;
+  padding: 20rpx;
+  border-radius: 14rpx;
+  background: #f6f7fb;
+  white-space: pre-wrap;
+  font-family: monospace;
+  font-size: 25rpx;
+}
