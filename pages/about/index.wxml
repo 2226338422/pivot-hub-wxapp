@@ -1,0 +1,5 @@
+<app-shell selected="mine"><view class="page-content">
+  <view class="about-brand"><view class="avatar about-avatar">枢</view><text class="about-title">枢集</text><text class="muted about-tagline">把常用工具，收在一处。</text></view>
+  <view class="card about-card"><view class="row space-between about-row"><text>当前版本</text><text class="muted">0.1.0</text></view><view class="about-description">枢集是一款汇集地图、生活助手与消息通知的个人工具。常用功能，触手可及。</view></view>
+  <view class="card about-card"><text class="about-section">开源信息</text><text class="muted about-copy">开源信息与版本说明将在正式发布时补充。</text></view>
+</view></app-shell>
