@@ -1,0 +1,45 @@
+.tip,
+.empty {
+  font-size: 26rpx;
+  color: #747b89;
+}
+
+.tip {
+  margin: 0 4rpx 22rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 96rpx 0;
+}
+
+.list {
+  padding: 0 26rpx;
+}
+
+.entry {
+  padding: 30rpx 0;
+  gap: 16rpx;
+}
+
+.entry + .entry {
+  border-top: 1rpx solid #eef0f6;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+}
+
+.name {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.description {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  line-height: 1.6;
+  color: #777d89;
+}
