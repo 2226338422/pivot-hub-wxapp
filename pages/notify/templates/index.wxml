@@ -1,0 +1,42 @@
+<app-shell selected="functions">
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
+    <view class="page-content">
+      <view class="card query row">
+        <input
+          class="form-input"
+          placeholder="搜索消息类型编码或名称"
+          value="{{keyWord}}"
+          bindinput="onKeyword"
+          confirm-type="search"
+          bindconfirm="search"
+        />
+        <button class="primary-button" bindtap="search">查询</button>
+      </view>
+      <view wx:if="{{loading}}" class="empty">正在加载…</view>
+      <view wx:elif="{{error}}" class="empty">
+        <view>{{error}}</view>
+        <button class="secondary-button" bindtap="reload">重新加载</button>
+      </view>
+      <view wx:elif="{{!items.length}}" class="empty">暂无消息模板</view>
+      <block wx:else>
+        <view wx:for="{{items}}" wx:key="uuid" class="card entry">
+          <view class="title">{{item.name}}</view>
+          <view class="meta">正文模板</view>
+          <view class="preview">{{item.body}}</view>
+          <view class="meta">更新时间　{{item.updated}}</view>
+          <view class="actions">
+            <button class="secondary-button" data-id="{{item.uuid}}" data-mode="view" bindtap="open">查看</button>
+            <button class="primary-button" data-id="{{item.uuid}}" data-mode="edit" bindtap="open">编辑</button>
+          </view>
+        </view>
+        <pagination
+          page-num="{{pageNum}}"
+          page-size="{{pageSize}}"
+          total="{{total}}"
+          label="消息模板"
+          bind:change="onPageChange"
+        />
+      </block>
+    </view>
+  </page-state>
+</app-shell>
