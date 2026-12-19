@@ -1,0 +1,5 @@
+<text
+  class="iconfont {{iconClass}}"
+  style="font-size:{{size}}rpx;color:{{iconColor}};width:{{size}}rpx;height:{{size}}rpx;"
+  aria-hidden="true"
+></text>
