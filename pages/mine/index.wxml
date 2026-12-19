@@ -1,0 +1,45 @@
+<app-shell selected="mine">
+  <view class="page-content">
+    <view wx:if="{{user}}" class="card mine-profile">
+      <image wx:if="{{avatarUrl}}" class="avatar avatar-large" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+      <view wx:else class="avatar avatar-large">{{avatarText}}</view>
+      <view class="mine-profile-copy">
+        <text class="mine-name">{{user.nickname || user.email}}</text>
+        <text wx:if="{{user.nickname && user.email}}" class="muted mine-email">{{user.email}}</text>
+      </view>
+    </view>
+    <view class="card mine-links">
+      <view class="mine-row" data-page="profile" bindtap="openPage">
+        <view class="icon-circle icon-circle-small">
+          <app-icon name="icon-user" color="primary" size="40" />
+        </view>
+        <view class="mine-label">
+          <text class="mine-title">个人资料</text>
+          <text class="muted mine-description">昵称、头像、所在省份</text>
+        </view>
+        <view class="chevron"></view>
+      </view>
+      <view class="mine-row" data-page="email" bindtap="openPage">
+        <view class="icon-circle icon-circle-small">
+          <app-icon name="icon-mail" color="primary" size="40" />
+        </view>
+        <view class="mine-label">
+          <text class="mine-title">修改邮箱</text>
+          <text class="muted mine-description">换绑登录邮箱</text>
+        </view>
+        <view class="chevron"></view>
+      </view>
+      <view class="mine-row" data-page="about" bindtap="openPage">
+        <view class="icon-circle icon-circle-small">
+          <app-icon name="icon-info" color="primary" size="40" />
+        </view>
+        <view class="mine-label">
+          <text class="mine-title">关于枢集</text>
+          <text class="muted mine-description">版本与开源信息</text>
+        </view>
+        <view class="chevron"></view>
+      </view>
+    </view>
+    <button class="card logout-button" bindtap="logout" loading="{{loggingOut}}" disabled="{{loggingOut}}">退出登录</button>
+  </view>
+</app-shell>

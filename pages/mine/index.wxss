@@ -1,0 +1,70 @@
+.mine-profile {
+  display: flex;
+  align-items: center;
+  padding: 36rpx 26rpx;
+}
+
+.mine-profile-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 26rpx;
+}
+
+.mine-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 500;
+  line-height: 54rpx;
+  overflow-wrap: anywhere;
+}
+
+.mine-email {
+  display: block;
+  font-size: 25rpx;
+  margin-bottom: 12rpx;
+  word-break: break-all;
+}
+
+.mine-links {
+  margin-top: 30rpx;
+  overflow: hidden;
+}
+
+.mine-row {
+  display: flex;
+  align-items: center;
+  padding: 26rpx;
+  min-height: 118rpx;
+  box-sizing: border-box;
+  border-bottom: 1rpx solid #f0f1f6;
+}
+
+.mine-row:last-child {
+  border-bottom: 0;
+}
+
+.mine-label {
+  margin-left: 22rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.mine-title {
+  display: block;
+  font-size: 32rpx;
+}
+
+.mine-description {
+  display: block;
+  font-size: 25rpx;
+  margin-top: 6rpx;
+}
+
+.logout-button {
+  width: 100%;
+  margin-top: 30rpx;
+  color: #f16b73;
+  font-size: 32rpx;
+  line-height: 100rpx;
+  background: #fff;
+}
