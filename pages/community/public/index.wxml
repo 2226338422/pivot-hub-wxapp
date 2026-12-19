@@ -1,0 +1,21 @@
+<app-shell selected="functions">
+  <page-state
+    state="{{accessState}}"
+    message="{{accessMessage}}"
+    bindretry="retryAccess"
+  >
+    <view class="page-content">
+      <view class="card community-card">
+        <view class="community-title">公共社区</view>
+        <view class="community-summary">分享想法与日常，参与开放交流。</view>
+        <view class="community-empty">
+          <view class="empty-box" aria-hidden="true">
+            <view class="box-lid"></view>
+            <view class="box-body"></view>
+          </view>
+          <text>社区内容建设中</text>
+        </view>
+      </view>
+    </view>
+  </page-state>
+</app-shell>
