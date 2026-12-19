@@ -1,0 +1,9 @@
+<view class="pagination">
+  <picker range="{{sizes}}" value="{{sizeIndex}}" bindchange="onSize">
+    <view>每页 {{pageSize}} 条 ▾</view>
+  </picker>
+  <button disabled="{{pageNum <= 1}}" data-step="-1" bindtap="changePage">上一页</button>
+  <text>{{pageNum}} / {{pages}}</text>
+  <button disabled="{{pageNum >= pages}}" data-step="1" bindtap="changePage">下一页</button>
+</view>
+<view class="total">共 {{total}} 条{{label}}</view>

@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  font-size: 25rpx;
+}
+
+.pagination button {
+  margin: 0;
+  width: auto;
+  padding: 0 12rpx;
+  background: #fff;
+  color: #4b5bbb;
+  border: 1rpx solid #dfe3ef;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: 400;
+  line-height: 68rpx;
+}
+
+.pagination button::after {
+  border: 0;
+}
+
+.pagination button[disabled] {
+  color: #939aab;
+  opacity: .65;
+}
+
+.total {
+  margin: 20rpx 0;
+  text-align: center;
+  color: #777d89;
+  font-size: 24rpx;
+}
