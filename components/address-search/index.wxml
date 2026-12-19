@@ -1,0 +1,42 @@
+<view class="search">
+  <button class="city" disabled="{{disabled}}" bindtap="chooseCity">{{city.name}} ▾</button>
+  <input
+    placeholder="{{placeholder}}"
+    value="{{keyword}}"
+    disabled="{{disabled}}"
+    maxlength="200"
+    confirm-type="search"
+    bindinput="input"
+    bindconfirm="search"
+  />
+  <button wx:if="{{keyword}}" class="clear" bindtap="clear" aria-label="清空">×</button>
+  <button class="submit" disabled="{{disabled}}" bindtap="search">搜索</button>
+</view>
+<block wx:if="{{!choosing}}">
+  <scroll-view wx:if="{{results.length}}" class="results" scroll-y>
+    <view wx:for="{{results}}" wx:key="index" class="item" data-index="{{index}}" bindtap="select">
+      <view>{{item.name}}</view>
+      <view class="desc">{{item.district || ''}} {{item.address || ''}}</view>
+    </view>
+    <button wx:if="{{more && !loading}}" bindtap="next">{{page ? '加载更多' : '查看更多地点'}}</button>
+  </scroll-view>
+  <view wx:if="{{loading || error}}" class="desc">{{loading ? '正在查询…' : error}}</view>
+</block>
+<root-portal wx:if="{{choosing}}">
+  <view class="mask" bindtap="closeCity" catchtouchmove="preventScroll"></view>
+  <view class="sheet">
+    <view class="row">
+      <text>选择城市</text>
+      <button bindtap="closeCity">关闭</button>
+    </view>
+    <input placeholder="搜索省份、城市或编码" value="{{cityKeyword}}" bindinput="filterCity" />
+    <scroll-view scroll-y class="list">
+      <view wx:if="{{loading}}" class="desc">正在加载城市…</view>
+      <button wx:elif="{{error}}" bindtap="chooseCity">{{error}}，点击重试</button>
+      <view wx:elif="{{!cities.length}}" class="desc">没有匹配的城市</view>
+      <view wx:for="{{cities}}" wx:key="adcode" class="item" bindtap="closeCity" data-index="{{index}}">
+        {{item.name}} <text class="desc">{{item.province || ''}} {{item.parentCity || ''}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</root-portal>
