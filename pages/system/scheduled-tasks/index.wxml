@@ -1,0 +1,69 @@
+<app-shell selected="functions">
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
+    <view class="page-content">
+      <view class="card query">
+        <input
+          class="form-input"
+          placeholder="请输入任务名称"
+          value="{{name}}"
+          data-key="name"
+          bindinput="input"
+          confirm-type="search"
+          bindconfirm="search"
+        />
+        <input
+          class="form-input"
+          placeholder="请输入任务编码"
+          value="{{code}}"
+          data-key="code"
+          bindinput="input"
+          confirm-type="search"
+          bindconfirm="search"
+        />
+        <view class="controls">
+          <picker range="{{statuses}}" value="{{statusIndex}}" bindchange="onStatus">
+            <view class="choice">{{statuses[statusIndex]}} ▾</view>
+          </picker>
+          <button class="secondary-button" bindtap="reset">重置</button>
+          <button class="primary-button" bindtap="search">查询</button>
+        </view>
+      </view>
+      <view wx:if="{{loading}}" class="empty">正在加载…</view>
+      <view wx:elif="{{error}}" class="empty">
+        <view>{{error}}</view>
+        <button class="secondary-button" bindtap="reload">重新加载</button>
+      </view>
+      <view wx:elif="{{!items.length}}" class="empty">暂无定时任务</view>
+      <block wx:else>
+        <view wx:for="{{items}}" wx:key="uuid" class="card entry">
+          <view class="row">
+            <text class="title">{{item.taskName}}</text>
+            <text class="status status-{{item.status}}">{{item.status === 1 ? '启用' : '停用'}}</text>
+          </view>
+          <view class="meta">任务编码　{{item.taskCode}}</view>
+          <view class="meta">所属服务　{{item.serviceName}}</view>
+          <view class="meta">最近执行　{{item.started}}</view>
+          <view class="meta">执行状态　<text class="result-{{item.latestRunStatus}}">{{item.result}}</text></view>
+          <view class="meta">最近结果　{{item.latestResultSummary || '—'}}</view>
+          <view class="actions">
+            <button data-index="{{index}}" bindtap="records">执行记录</button>
+            <button
+              class="run"
+              data-index="{{index}}"
+              disabled="{{item.status !== 1 || !!running}}"
+              loading="{{running === item.taskCode}}"
+              bindtap="run"
+            >手动执行</button>
+          </view>
+        </view>
+        <pagination
+          page-num="{{pageNum}}"
+          page-size="{{pageSize}}"
+          total="{{total}}"
+          label="定时任务"
+          bind:change="onPageChange"
+        />
+      </block>
+    </view>
+  </page-state>
+</app-shell>
