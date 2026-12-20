@@ -1,0 +1,65 @@
+.card {
+  padding: 4rpx 28rpx 28rpx;
+}
+
+.label {
+  margin: 28rpx 0 12rpx;
+  font-weight: 500;
+}
+
+.label text {
+  color: #df4343;
+}
+
+textarea.form-input {
+  height: 164rpx;
+  padding: 16rpx 22rpx;
+  line-height: 1.6;
+}
+
+picker {
+  width: 42%;
+}
+
+picker:first-child {
+  width: 55%;
+}
+
+picker .form-input {
+  height: 82rpx;
+  padding: 0 18rpx;
+  line-height: 82rpx;
+  white-space: nowrap;
+}
+
+.row.label {
+  margin: 24rpx 0 0;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #eef0f5;
+}
+
+switch {
+  transform: scale(.85);
+  transform-origin: right;
+}
+
+.hint {
+  margin-top: 8rpx;
+  color: #707688;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.buttons {
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+
+.buttons button {
+  flex: 1;
+  margin: 0;
+  height: 84rpx;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  line-height: 84rpx;
+}

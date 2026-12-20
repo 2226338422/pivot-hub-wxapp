@@ -31,6 +31,7 @@
     "pages/announcement/detail/index",
     "pages/announcement/edit/index",
     "pages/life/todo/index",
+    "pages/life/todo/edit/index",
     "pages/life/ledger/index",
     "pages/life/weather/index"
   ],

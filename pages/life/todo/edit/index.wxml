@@ -1,0 +1,43 @@
+<app-shell selected="functions">
+  <page-state state="{{state}}" message="{{message}}" bindretry="load">
+    <view class="page-content">
+      <view class="card">
+        <view class="label">标题 <text>*</text></view>
+        <input class="form-input" disabled="{{readonly}}" maxlength="100" value="{{title}}" placeholder="请输入待办标题" data-key="title" bindinput="input"/>
+        <view class="label">备注</view>
+        <textarea class="form-input" disabled="{{readonly}}" maxlength="1000" value="{{remark}}" placeholder="选填" data-key="remark" bindinput="input"/>
+
+        <block>
+          <view class="label">截止时间 <text>*</text></view>
+          <view class="row space-between">
+            <picker mode="date" disabled="{{readonly}}" value="{{endDay}}" data-key="endDay" bindchange="input">
+              <view class="form-input">{{endDay || '选择日期'}} ▾</view>
+            </picker>
+            <picker mode="multiSelector" disabled="{{readonly}}" range="{{times}}" value="{{endIndex}}" data-key="end" bindchange="clock">
+              <view class="form-input">{{endClock || '选择时间'}} ▾</view>
+            </picker>
+          </view>
+        </block>
+        <view class="row space-between label">到期自动截止<switch color="#6b7cf1" checked="{{autoClose}}" disabled="{{readonly}}" data-key="autoClose" bindchange="input"/></view>
+        <view class="hint">到期未完成将自动截止，截止后无法补完成</view>
+        <view class="row space-between label">开启提醒<switch color="#6b7cf1" checked="{{remindEnabled}}" disabled="{{readonly}}" data-key="remindEnabled" bindchange="input"/></view>
+        <block wx:if="{{remindEnabled}}">
+          <view class="label">提醒时间 <text>*</text></view>
+          <view class="row space-between">
+            <picker mode="date" disabled="{{readonly}}" value="{{remindDay}}" data-key="remindDay" bindchange="input">
+              <view class="form-input">{{remindDay || '选择日期'}} ▾</view>
+            </picker>
+            <picker mode="multiSelector" disabled="{{readonly}}" range="{{times}}" value="{{remindIndex}}" data-key="remind" bindchange="clock">
+              <view class="form-input">{{remindClock || '选择时间'}} ▾</view>
+            </picker>
+          </view>
+        </block>
+        <view class="hint">时间以 5 分钟为单位</view>
+        <view class="row space-between buttons">
+          <button class="secondary-button" bindtap="back">{{readonly?'返回':'取消'}}</button>
+          <button wx:if="{{!readonly}}" class="primary-button" loading="{{saving}}" disabled="{{saving}}" bindtap="save">保存</button>
+        </view>
+      </view>
+    </view>
+  </page-state>
+</app-shell>
