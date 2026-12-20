@@ -1,20 +1,58 @@
 <app-shell selected="functions">
-  <page-state
-    state="{{accessState}}"
-    message="{{accessMessage}}"
-    bindretry="retryAccess"
-  >
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
     <view class="page-content">
-      <view class="card life-card">
-        <view class="life-title">待办清单</view>
-        <view class="life-summary">记录待办事项，安排每天的任务。</view>
-        <view class="life-empty">
-          <view class="empty-box" aria-hidden="true">
-            <view class="box-lid"></view>
-            <view class="box-body"></view>
-          </view>
-          <text>功能建设中</text>
+      <view class="card">
+        <view class="section-heading">
+          <text class="section-title">我的待办</text><text class="link" bindtap="edit">＋ 添加待办</text>
         </view>
+        <view class="tabs">
+          <text class="{{!calendar?'active':''}}" bindtap="pick">列表</text>
+          <text class="{{calendar?'active':''}}" bindtap="calendarView">日历</text>
+        </view>
+        <todo-calendar wx:if="{{calendar}}" bind:pick="pick" />
+        <block wx:else>
+          <view class="row search">
+            <input class="form-input" maxlength="100" placeholder="搜索待办标题" value="{{title}}" bindinput="input" confirm-type="search" bindconfirm="search"/>
+          </view>
+          <view class="row search">
+            <picker range="{{statuses}}" range-key="label" value="{{statusIndex}}" data-key="statusIndex" bindchange="filter">
+              <view class="choice">{{statuses[statusIndex].label}} ▾</view>
+            </picker>
+            <picker range="{{periods}}" range-key="label" value="{{periodIndex}}" data-key="periodIndex" bindchange="filter">
+              <view class="choice">{{periods[periodIndex].label}} ▾</view>
+            </picker>
+            <text class="link" bindtap="search">查询</text>
+            <text class="link" bindtap="pick">重置</text>
+          </view>
+          <view wx:if="{{periods[periodIndex].key === 'custom'}}" class="row search">
+            <picker mode="date" value="{{startDay}}" data-key="startDay" bindchange="chooseDate">
+              <view class="choice">{{startDay || '开始日期'}} ▾</view>
+            </picker>
+            <text>至</text>
+            <picker mode="date" value="{{endDay}}" data-key="endDay" bindchange="chooseDate">
+              <view class="choice">{{endDay || '结束日期'}} ▾</view>
+            </picker>
+          </view>
+          <view wx:if="{{loading}}" class="empty">正在加载…</view>
+          <view wx:elif="{{error}}" class="empty" bindtap="retry">{{error}}，点此重试</view>
+          <view wx:elif="{{!items.length}}" class="empty">暂无待办</view>
+          <block wx:else>
+            <view class="entry" wx:for="{{items}}" wx:key="uuid">
+              <view class="row space-between">
+                <text class="title">{{item.title}}</text><text class="state">{{item.label}}</text>
+              </view>
+              <view class="meta">截止：{{item.end}} {{item.autoClose?' · 自动截止':''}}</view>
+              <view class="meta">{{item.reminder?'提醒：'+item.reminder:'未设置提醒'}} {{item.reminded?' · 已触发':''}}</view>
+              <view class="row links">
+                <text data-index="{{index}}" bindtap="edit">{{item.status===0?'编辑':'查看详情'}}</text>
+                <text wx:if="{{item.primary}}" data-index="{{index}}" data-key="{{item.primary}}" bindtap="act">{{actions[item.primary]}}</text>
+                <text wx:if="{{item.status===0}}" data-index="{{index}}" data-key="cancel" bindtap="act">{{actions.cancel}}</text>
+                <text data-index="{{index}}" data-key="delete" bindtap="act">{{actions.delete}}</text>
+              </view>
+            </view>
+            <pagination page-num="{{pageNum}}" page-size="{{pageSize}}" total="{{total}}" label="待办" bind:change="paginate"/>
+          </block>
+        </block>
       </view>
     </view>
   </page-state>

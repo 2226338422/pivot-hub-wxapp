@@ -1,3 +1,4 @@
 {
+  "usingComponents": { "todo-calendar": "/components/todo-calendar/index" },
   "navigationBarTitleText": "待办清单"
 }
