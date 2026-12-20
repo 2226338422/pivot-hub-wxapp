@@ -1,0 +1,31 @@
+.nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 26rpx 0
+}
+
+.nav text,
+.day view {
+  color: #5964ae
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 26rpx
+}
+
+.day {
+  height: 96rpx;
+  padding-top: 12rpx
+}
+
+.day view {
+  font-size: 21rpx
+}
+
+.today {
+  background: #eeefff;
+  border-radius: 12rpx
+}

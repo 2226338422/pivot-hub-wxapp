@@ -1,0 +1,22 @@
+<view class="nav">
+  <text data-step="-1" bindtap="move">‹ 上月</text>
+  {{month}}
+  <text data-step="1" bindtap="move">下月 ›</text>
+</view>
+
+<view wx:if="{{error}}" data-step="0" bindtap="move">{{error}}，点此重试</view>
+
+<view class="grid">
+  <view wx:for="{{weekdays}}" wx:key="*this">{{item}}</view>
+
+  <view
+    wx:for="{{days}}"
+    wx:key="id"
+    class="day {{item.today?'today':''}}"
+    data-i="{{index}}"
+    bindtap="pick"
+  >
+    {{item.num}}
+    <view wx:if="{{item.count}}">{{item.count}}条</view>
+  </view>
+</view>
