@@ -33,20 +33,30 @@
               <view class="choice">{{endDay || '结束日期'}} ▾</view>
             </picker>
           </view>
+          <view class="row space-between search">周期待办仅显示最近一期
+            <switch color="#6b7cf1" checked="{{onlyLatestRepeat}}" bindchange="toggleLatest"/>
+          </view>
           <view wx:if="{{loading}}" class="empty">正在加载…</view>
           <view wx:elif="{{error}}" class="empty" bindtap="retry">{{error}}，点此重试</view>
           <view wx:elif="{{!items.length}}" class="empty">暂无待办</view>
           <block wx:else>
             <view class="entry" wx:for="{{items}}" wx:key="uuid">
               <view class="row space-between">
-                <text class="title">{{item.title}}</text><text class="state">{{item.label}}</text>
+                <view wx:if="{{item.repeatUuid}}" class="repeat-badge">
+                  <view class="repeat-icon" aria-hidden="true"></view>
+                  <text>周期</text>
+                </view>
+                <text class="title">{{item.title}}</text>
+                <text class="state">{{item.label}}</text>
               </view>
               <view class="meta">截止：{{item.end}} {{item.autoClose?' · 自动截止':''}}</view>
               <view class="meta">{{item.reminder?'提醒：'+item.reminder:'未设置提醒'}} {{item.reminded?' · 已触发':''}}</view>
               <view class="row links">
-                <text data-index="{{index}}" bindtap="edit">{{item.status===0?'编辑':'查看详情'}}</text>
+                <text data-index="{{index}}" bindtap="edit">{{item.editable?'编辑':'查看详情'}}</text>
+                <text wx:if="{{item.repeatUuid}}" data-index="{{index}}" bindtap="editRule">编辑周期规则</text>
                 <text wx:if="{{item.primary}}" data-index="{{index}}" data-key="{{item.primary}}" bindtap="act">{{actions[item.primary]}}</text>
-                <text wx:if="{{item.status===0}}" data-index="{{index}}" data-key="cancel" bindtap="act">{{actions.cancel}}</text>
+                <text wx:if="{{item.canCancel}}" data-index="{{index}}" data-key="cancel" bindtap="act">{{actions.cancel}}</text>
+                <text wx:if="{{item.repeatUuid || (item.remindEnabled && !item.reminded)}}" data-index="{{index}}" bindtap="more">更多</text>
                 <text data-index="{{index}}" data-key="delete" bindtap="act">{{actions.delete}}</text>
               </view>
             </view>

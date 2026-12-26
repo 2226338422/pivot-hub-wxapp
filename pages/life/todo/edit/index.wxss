@@ -63,3 +63,37 @@ switch {
   font-size: 28rpx;
   line-height: 84rpx;
 }
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.choices text {
+  flex: 1;
+  background: #f3f5f9;
+  color: #495066;
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 26rpx;
+  line-height: 68rpx;
+}
+
+.days text {
+  flex: 0 0 calc((100% - 60rpx) / 7);
+}
+
+.choices .selected {
+  background: #5964ae;
+  color: #fff;
+}
+
+.range picker {
+  width: 46%;
+  font-size: 25rpx;
+}
+
+picker.full {
+  width: 100%;
+}

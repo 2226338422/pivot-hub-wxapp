@@ -7,13 +7,45 @@
         <view class="label">备注</view>
         <textarea class="form-input" disabled="{{readonly}}" maxlength="1000" value="{{remark}}" placeholder="选填" data-key="remark" bindinput="input"/>
 
+        <block wx:if="{{series}}">
+          <view class="label">重复设置（只读） · {{ruleStatus}}</view>
+          <view>{{repeatLabel}}</view>
+          <view class="hint">{{endDay}} 至 {{repeatEndDate}}</view>
+        </block>
+        <block wx:elif="{{creating}}">
+          <view class="label">重复方式</view>
+          <view class="choices">
+            <text wx:for="{{types}}" wx:key="*this"
+              class="{{repeatType === index ? 'selected' : ''}}" data-type="{{index}}" bindtap="changeType">{{item}}</text>
+          </view>
+          <block wx:if="{{repeatType >= 2}}">
+            <view class="label">{{repeatType === 2 ? '重复星期' : '每月日期'}}（可多选）</view>
+            <view class="choices days">
+              <text wx:for="{{days}}" wx:key="value" class="{{item.active ? 'selected' : ''}}"
+                data-index="{{index}}" bindtap="toggleDay">{{item.label}}</text>
+            </view>
+            <view wx:if="{{repeatType === 3}}" class="hint">当月没有所选日期时跳过，月底为当月最后一天</view>
+          </block>
+          <block wx:if="{{repeatType}}">
+            <view class="label">重复日期（最长一年）</view>
+            <view class="row space-between range">
+              <picker mode="date" value="{{endDay}}" data-key="endDay" bindchange="input">
+                <view class="form-input">{{endDay}}</view>
+              </picker>
+              至
+              <picker mode="date" start="{{endDay}}" value="{{repeatEndDate}}" data-key="repeatEndDate" bindchange="input">
+                <view class="form-input">{{repeatEndDate || '结束日期'}} ▾</view>
+              </picker>
+            </view>
+          </block>
+        </block>
         <block>
           <view class="label">截止时间 <text>*</text></view>
           <view class="row space-between">
-            <picker mode="date" disabled="{{readonly}}" value="{{endDay}}" data-key="endDay" bindchange="input">
+            <picker wx:if="{{!repeatType}}" mode="date" disabled="{{readonly}}" value="{{endDay}}" data-key="endDay" bindchange="input">
               <view class="form-input">{{endDay || '选择日期'}} ▾</view>
             </picker>
-            <picker mode="multiSelector" disabled="{{readonly}}" range="{{times}}" value="{{endIndex}}" data-key="end" bindchange="clock">
+            <picker class="{{repeatType ? 'full' : ''}}" mode="multiSelector" disabled="{{readonly}}" range="{{times}}" value="{{endIndex}}" data-key="end" bindchange="clock">
               <view class="form-input">{{endClock || '选择时间'}} ▾</view>
             </picker>
           </view>
@@ -24,15 +56,16 @@
         <block wx:if="{{remindEnabled}}">
           <view class="label">提醒时间 <text>*</text></view>
           <view class="row space-between">
-            <picker mode="date" disabled="{{readonly}}" value="{{remindDay}}" data-key="remindDay" bindchange="input">
+            <picker wx:if="{{!repeatType && !isOccurrence}}" mode="date" disabled="{{readonly}}" value="{{remindDay}}" data-key="remindDay" bindchange="input">
               <view class="form-input">{{remindDay || '选择日期'}} ▾</view>
             </picker>
-            <picker mode="multiSelector" disabled="{{readonly}}" range="{{times}}" value="{{remindIndex}}" data-key="remind" bindchange="clock">
+            <picker class="{{repeatType || isOccurrence ? 'full' : ''}}" mode="multiSelector" disabled="{{readonly}}" range="{{times}}" value="{{remindIndex}}" data-key="remind" bindchange="clock">
               <view class="form-input">{{remindClock || '选择时间'}} ▾</view>
             </picker>
           </view>
         </block>
-        <view class="hint">时间以 5 分钟为单位</view>
+        <view class="hint">时间以 5 分钟为单位{{repeatType || isOccurrence ? '，提醒与截止在同一天' : ''}}</view>
+        <view wx:if="{{creating && estimate}}" class="hint">{{estimate}}</view>
         <view class="row space-between buttons">
           <button class="secondary-button" bindtap="back">{{readonly?'返回':'取消'}}</button>
           <button wx:if="{{!readonly}}" class="primary-button" loading="{{saving}}" disabled="{{saving}}" bindtap="save">保存</button>
