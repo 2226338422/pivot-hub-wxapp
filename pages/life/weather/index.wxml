@@ -1,21 +1,84 @@
 <app-shell selected="functions">
-  <page-state
-    state="{{accessState}}"
-    message="{{accessMessage}}"
-    bindretry="retryAccess"
-  >
+  <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
     <view class="page-content">
-      <view class="card life-card">
-        <view class="life-title">天气订阅</view>
-        <view class="life-summary">订阅城市天气，接收天气提醒。</view>
-        <view class="life-empty">
-          <view class="empty-box" aria-hidden="true">
-            <view class="box-lid"></view>
-            <view class="box-body"></view>
+      <block wx:if="{{selected}}">
+        <tab-dropdown
+          options="{{items}}"
+          value="{{selected.adcode}}"
+          label-key="cityName"
+          value-key="adcode"
+          dropdown-title="已关注城市"
+          search-placeholder="搜索城市"
+          add-label="添加城市"
+          searchable="{{true}}"
+          show-add="{{true}}"
+          disabled="{{busy}}"
+          bind:change="selectCity"
+          bind:add="openPicker"
+        />
+        <view class="sky">
+          <view class="row space-between">
+            <view class="row city-heading">
+              <app-icon name="icon-pin" size="32" color="#ffffff" />
+              <text class="city-name">{{selected.cityName}}</text>
+            </view>
+            <button
+              class="more"
+              aria-label="更多城市操作"
+              bindtap="showCityActions"
+              hover-class="more-pressed"
+              disabled="{{busy}}"
+            >
+              ⋯
+            </button>
           </view>
-          <text>功能建设中</text>
+          <block wx:if="{{selected.live}}">
+            <view class="reading">
+              <text class="degrees">{{selected.live.temperature}}°</text>
+              <text>{{selected.live.weather}}</text>
+            </view>
+            <view class="row conditions">
+              <text>{{selected.live.winddirection}}风 {{selected.live.windpower}}级</text>
+              <text>湿度 {{selected.live.humidity}}%</text>
+            </view>
+            <view class="updated" wx:if="{{selected.live.reporttime}}">{{selected.live.reporttime}} 更新</view>
+          </block>
+          <view wx:else class="empty">暂无实况数据</view>
         </view>
+        <view class="card forecast">
+          <view class="row space-between">
+            <text class="section-title">天气预报</text>
+            <text class="hint">白天 / 夜间</text>
+          </view>
+          <view wx:for="{{selected.casts}}" wx:key="date" class="day row">
+            <text>{{item.date}}</text>
+            <view class="description">
+              <view>{{item.dayweather}}{{item.dayweather === item.nightweather ? '' : ' / ' + item.nightweather}}</view>
+              <text wx:if="{{item.daywind}}" class="hint">{{item.daywind}}风 {{item.daypower}}级</text>
+            </view>
+            <text>{{item.daytemp}}° <text class="hint">/ {{item.nighttemp}}°</text></text>
+          </view>
+          <view wx:if="{{!selected.casts.length}}" class="empty">暂无预报数据</view>
+        </view>
+      </block>
+      <view wx:else class="card start">
+        <app-icon name="icon-sun" color="#f6ae39" size="90" />
+        <view class="section-title">添加城市，查看天气</view>
+        <button
+          class="primary-button"
+          bindtap="openPicker"
+          loading="{{busy}}"
+          disabled="{{busy}}"
+        >
+          ＋ 添加城市
+        </button>
       </view>
+      <menu-link
+        menu-code="message_subscription"
+        title="消息订阅"
+        description="设置天气提醒"
+        icon="icon-bell"
+      />
     </view>
   </page-state>
 </app-shell>

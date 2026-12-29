@@ -33,7 +33,8 @@
     "pages/life/todo/index",
     "pages/life/todo/edit/index",
     "pages/life/ledger/index",
-    "pages/life/weather/index"
+    "pages/life/weather/index",
+    "pages/life/weather/add/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",
@@ -45,6 +46,8 @@
   "usingComponents": {
     "app-shell": "/components/app-shell/index",
     "app-icon": "/components/app-icon/index",
+    "menu-link": "/components/menu-link/index",
+    "tab-dropdown": "/components/tab-dropdown/index",
     "page-state": "/components/page-state/index",
     "multi-select": "/components/multi-select/index",
     "pagination": "/components/pagination/index",

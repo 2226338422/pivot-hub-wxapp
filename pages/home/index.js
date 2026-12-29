@@ -13,7 +13,7 @@ Page({
       { code: 'map_favorites', name: '地图', icon: 'icon-pin' },
       { code: 'life_todo', name: '待办清单', icon: 'icon-check' },
       { code: 'life_ledger', name: '记账', icon: 'icon-wallet' },
-      { code: 'life_weather', name: '天气订阅', icon: 'icon-sun' }
+      { code: 'life_weather', name: '天气助手', icon: 'icon-sun' }
     ]
   },
   onShow() {

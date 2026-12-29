@@ -3,10 +3,21 @@ const { getCurrentUserMenuTree } = require('../../api/menu')
 
 let groups = null
 let pending = null
+const listeners = new Set()
+
+function onChange(listener) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+function setGroups(value) {
+  groups = value
+  listeners.forEach(listener => listener())
+}
 
 function clearMenus() {
-  groups = null
   pending = null
+  setGroups(null)
 }
 
 function isFeaturePath(path) {
@@ -54,7 +65,7 @@ function loadMenus(force) {
   if (!auth.isLoggedIn()) return Promise.reject(new Error('请先登录'))
   const version = auth.getVersion()
   if (pending && pending.version === version) return pending.promise
-  if (force) groups = null
+  if (force) setGroups(null)
   if (groups) return Promise.resolve(groups)
   const task = { version, promise: null }
   task.promise = getCurrentUserMenuTree().then(function (data) {
@@ -63,7 +74,7 @@ function loadMenus(force) {
       error.cancelled = true
       throw error
     }
-    groups = normalize(data)
+    setGroups(normalize(data))
     return groups
   }).finally(function () {
     if (pending === task) pending = null
@@ -90,4 +101,4 @@ function canAccessPage(code, path) {
   return Boolean(item && !item.children.length && item.wxappUrl === path)
 }
 
-module.exports = { loadMenus, clearMenus, getMenu, getGroup, canAccessPage, isFeaturePath }
+module.exports = { loadMenus, clearMenus, getMenu, getGroup, canAccessPage, isFeaturePath, onChange }
