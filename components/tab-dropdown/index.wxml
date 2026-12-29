@@ -1,0 +1,75 @@
+<view class="selector {{disabled ? 'disabled' : ''}}">
+  <view
+    wx:if="{{expanded}}"
+    class="mask"
+    bindtap="close"
+    catchtouchmove="preventScroll"
+  ></view>
+  <view class="toolbar {{expanded ? 'open' : ''}}">
+    <scroll-view
+      class="tabs"
+      scroll-x
+      scroll-with-animation
+      scroll-into-view="{{target}}"
+      show-scrollbar="{{false}}"
+    >
+      <view
+        wx:for="{{tabs}}"
+        wx:key="index"
+        id="tab-{{item.index}}"
+        class="tab {{item.active ? 'active' : ''}}"
+        data-index="{{item.index}}"
+        bindtap="select"
+        aria-role="button"
+        aria-label="{{item.label}}"
+      >
+        <text class="label" style="max-width: {{maxLabelWidth}}rpx;">{{item.label}}</text>
+      </view>
+    </scroll-view>
+    <button
+      class="control"
+      disabled="{{disabled || !tabs.length}}"
+      bindtap="toggle"
+      aria-label="{{expanded ? '收起选项' : '展开选项'}}"
+    >
+      <view class="chevron"></view>
+    </button>
+    <button
+      wx:if="{{showAdd}}"
+      class="control"
+      disabled="{{disabled}}"
+      bindtap="add"
+      aria-label="{{addLabel}}"
+    >
+      <view class="plus">＋</view>
+    </button>
+  </view>
+  <view wx:if="{{expanded}}" class="panel">
+    <view wx:if="{{dropdownTitle}}" class="heading">{{dropdownTitle}}</view>
+    <view wx:if="{{searchable}}" class="search">
+      <icon type="search" size="16" color="#9299a8" />
+      <input
+        class="input"
+        value="{{keyword}}"
+        placeholder="{{searchPlaceholder}}"
+        confirm-type="search"
+        bindinput="search"
+      />
+    </view>
+    <scroll-view scroll-y class="choices" scroll-top="{{0}}">
+      <view
+        wx:for="{{matches}}"
+        wx:key="index"
+        class="choice {{item.active ? 'active' : ''}}"
+        hover-class="pressed"
+        data-index="{{item.index}}"
+        bindtap="select"
+        aria-role="button"
+      >
+        <text class="full-label">{{item.label}}</text>
+        <view wx:if="{{item.active}}" class="check"></view>
+      </view>
+      <view wx:if="{{!matches.length}}" class="empty">没有匹配的选项</view>
+    </scroll-view>
+  </view>
+</view>
