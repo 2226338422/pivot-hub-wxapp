@@ -1,0 +1,30 @@
+<page-state state="{{state}}" message="{{message}}" bindretry="retry">
+  <view class="add-page">
+    <input
+      class="form-input search"
+      placeholder="搜索省份、城市或区县"
+      confirm-type="search"
+      bindinput="search"
+    />
+    <scroll-view
+      scroll-y
+      class="choices card"
+      scroll-top="{{0}}"
+      bindscrolltolower="loadMoreDistricts"
+    >
+      <view
+        wx:for="{{matches}}"
+        wx:key="adcode"
+        class="choice row"
+        data-adcode="{{item.adcode}}"
+        bindtap="addCity"
+        hover-class="pressed"
+      >
+        <text>{{item.cityName}}</text>
+        <text class="province">{{item.province}}</text>
+        <text class="plus">＋</text>
+      </view>
+      <view wx:if="{{!matches.length}}" class="empty">没有匹配的地区</view>
+    </scroll-view>
+  </view>
+</page-state>

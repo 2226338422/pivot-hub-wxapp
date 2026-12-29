@@ -1,0 +1,49 @@
+.add-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 24rpx 30rpx calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.search {
+  flex: none;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+
+.choices {
+  flex: 1;
+  height: 0;
+  overflow: hidden;
+}
+
+.choice + .choice {
+  border-top: 1rpx solid #eef0f6;
+}
+
+.empty {
+  text-align: center;
+  padding: 64rpx 24rpx;
+  color: #747e92;
+}
+
+.choice {
+  padding: 24rpx 30rpx;
+}
+
+.province {
+  flex: none;
+  margin: 0 20rpx;
+  color: #747e92;
+  font-size: 24rpx;
+}
+
+.plus {
+  margin-left: auto;
+  color: #5364d6;
+  font-size: 34rpx;
+}
+
+.pressed {
+  background: #edf0ff;
+}
