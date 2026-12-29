@@ -1,0 +1,47 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  color: #5364d6;
+  font-size: 28rpx;
+}
+
+.card,
+.button {
+  background: #fff;
+  border: 1rpx solid #e3e6ef;
+}
+
+.card {
+  display: flex;
+  padding: 28rpx;
+  margin-top: 24rpx;
+  border-radius: 24rpx;
+  color: #34373e;
+}
+
+.button {
+  padding: 14rpx 24rpx;
+  border-radius: 14rpx;
+}
+
+.caption {
+  flex: 1;
+  margin-left: 12rpx;
+}
+
+.card .caption {
+  margin-left: 20rpx;
+}
+
+.description {
+  color: #747e92;
+  font-size: 24rpx;
+}
+
+.arrow {
+  color: #969ba5;
+}
+
+.pressed {
+  background: #edf0ff;
+}

@@ -1,0 +1,18 @@
+<view
+  wx:if="{{menu}}"
+  class="link {{type}}"
+  bindtap="navigate"
+  hover-class="pressed"
+  aria-role="button"
+>
+  <app-icon
+    name="{{icon || menu.icon}}"
+    color="primary"
+    size="{{type === 'card' ? 42 : 32}}"
+  />
+  <view class="caption">
+    <view>{{title || menu.menuName}}</view>
+    <text wx:if="{{description}}" class="description">{{description}}</text>
+  </view>
+  <text wx:if="{{type === 'card'}}" class="arrow">›</text>
+</view>
