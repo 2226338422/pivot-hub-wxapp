@@ -37,6 +37,40 @@
   border-radius: 12rpx;
 }
 
+.tags-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 20rpx;
+  padding: 14rpx;
+  border: 1rpx solid #dfe2ec;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+}
+
+.tags-input input {
+  flex: 1 1 400rpx;
+  min-width: 0;
+  height: 58rpx;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  background: #eeefff;
+  color: #5365d8;
+  padding: 10rpx 16rpx;
+  box-sizing: border-box;
+  border-radius: 10rpx;
+}
+
+.tag-close {
+  margin-left: 14rpx;
+  font-size: 32rpx;
+}
+
 .number {
   width: 260rpx;
   text-align: center;

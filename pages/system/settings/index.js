@@ -11,20 +11,26 @@ function dateParts(value) {
   return { date, time: time || '', clock: time ? time.split(':').map(Number) : [0, 0, 0] }
 }
 
+function parseTags(value) {
+  return [...new Set(value.split(/[,，\s]+/).filter(Boolean))]
+}
+
 function toField(config) {
   const { uuid, configKey: key, configType: type, configValue } = config
   let value = configValue == null ? '' : String(configValue)
   if (type === 2) value = String(value === 'true')
   if (type === 7) value = value.trim()
-  const interval = key === 'typhoon.forecast.interval_days'
+  const tags = type === 8 ? parseTags(value) : []
+  if (type === 8) value = tags.join(',')
   return {
-    uuid, key, type, value, interval,
+    uuid, key, type, value,
     name: config.configName || key,
-    editable: [1, 2, 3, 4, 7].includes(type),
+    editable: [1, 2, 3, 4, 7, 8].includes(type),
     initial: value,
-    min: interval ? 1 : -2147483648,
+    min: -2147483648,
     display: configValue == null ? ([5, 6].includes(type) ? '暂无可用选项' : '未设置') : value,
     error: '',
+    ...(type === 8 ? { tags, pending: '' } : {}),
     ...(type === 7 ? dateParts(value) : {})
   }
 }
@@ -32,7 +38,7 @@ function toField(config) {
 function validate(field, value) {
   const text = value.trim()
   if (field.type === 3 && (!/^[+-]?\d+$/.test(text) || Number(text) < field.min || Number(text) > 2147483647)) {
-    return field.interval ? '请输入 1 至 2147483647 之间的整数' : '请输入有效的 32 位整数'
+    return '请输入有效的 32 位整数'
   }
   if (field.type === 4 && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(text)) {
     return '请输入有效的小数'
@@ -85,10 +91,17 @@ Page({
 
   change(event) {
     const { index, action } = event.currentTarget.dataset
-    const field = this.data.fields[index]
+    let field = this.data.fields[index]
     if (this.data.saving || !field.editable) return
     let value = event.detail.value
-    if (action === 'step') {
+    if (field.type === 8) {
+      const removing = action === 'remove'
+      const text = removing ? field.pending : value
+      const tags = parseTags(field.tags.concat(text).join(','))
+        .filter(tag => !removing || tag !== event.currentTarget.dataset.tag)
+      value = tags.join(',')
+      field = event.type === 'input' ? { ...field, pending: text } : { ...field, tags, pending: '' }
+    } else if (action === 'step') {
       const base = Number(field.value)
       const next = Number.isInteger(base) && field.value.trim() ? base + Number(event.currentTarget.dataset.step) : 0
       value = Math.max(field.min, Math.min(2147483647, next))
@@ -122,7 +135,10 @@ Page({
     try {
       await saveSystemSettings(items)
       if (!current()) return
-      const fields = this.data.fields.map(field => ({ ...field, initial: field.value }))
+      const fields = this.data.fields.map(field => ({
+        ...field, initial: field.value,
+        ...(field.type === 8 ? { tags: parseTags(field.value), pending: '' } : {})
+      }))
       this.setData({ fields, canSave: false })
       wx.showToast({ title: '设置已保存' })
     } catch (error) {

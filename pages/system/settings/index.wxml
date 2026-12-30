@@ -38,7 +38,6 @@
               data-step="1"
               bindtap="change"
             >＋</button>
-            <text wx:if="{{item.interval}}">天</text>
           </view>
           <block wx:elif="{{item.type === 7}}">
             <view class="row date-time">
@@ -65,8 +64,22 @@
               </picker>
               <button disabled="{{saving || !item.value}}" data-action="clear" data-index="{{index}}" bindtap="change">清空</button>
             </view>
-            <view class="hint">北京时间，留空使用任务实际执行时间</view>
           </block>
+          <view wx:elif="{{item.type === 8}}" class="tags-input">
+            <view
+              wx:for="{{item.tags}}" wx:for-item="tag" wx:for-index="tagIndex" wx:key="*this"
+              class="tag"
+            >
+              <text>{{tag}}</text>
+              <text class="tag-close" data-index="{{index}}" data-tag="{{tag}}" data-action="remove" bindtap="change">×</text>
+            </view>
+            <input
+              value="{{item.pending}}" disabled="{{saving}}" maxlength="-1"
+              placeholder="输入后按完成添加，可批量粘贴"
+              data-index="{{index}}"
+              confirm-type="done" bindinput="change" bindconfirm="change" bindblur="change"
+            />
+          </view>
           <input
             wx:elif="{{item.type === 1 || item.type === 4}}"
             class="form-input value"
