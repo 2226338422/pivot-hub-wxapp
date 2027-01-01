@@ -3,6 +3,17 @@ const { authStore } = require('../../../store/index')
 const { getSystemSettings, saveSystemSettings } = require('../../../api/settings')
 const access = createFeaturePage('system_settings')
 
+const CONFIG_TYPES = Object.freeze({
+  TEXT: 1,
+  SWITCH: 2,
+  INTEGER: 3,
+  DECIMAL: 4,
+  SINGLE_SELECT: 5,
+  MULTI_SELECT: 6,
+  DATETIME: 7,
+  CUSTOM_MULTI_SELECT: 8
+})
+
 const pad = n => String(n).padStart(2, '0')
 const range = length => Array.from({ length }, (_, i) => pad(i))
 
@@ -15,35 +26,54 @@ function parseTags(value) {
   return [...new Set(value.split(/[,，\s]+/).filter(Boolean))]
 }
 
+function multiSelection(options, values) {
+  const selected = new Set(values)
+  const choices = options.map(option => ({ ...option, checked: selected.has(option.value) }))
+  return {
+    options: choices,
+    value: choices.filter(option => option.checked).map(option => option.value).join(',')
+  }
+}
+
 function toField(config) {
   const { uuid, configKey: key, configType: type, configValue } = config
   let value = configValue == null ? '' : String(configValue)
-  if (type === 2) value = String(value === 'true')
-  if (type === 7) value = value.trim()
-  const tags = type === 8 ? parseTags(value) : []
-  if (type === 8) value = tags.join(',')
+  const choice = type === CONFIG_TYPES.SINGLE_SELECT || type === CONFIG_TYPES.MULTI_SELECT
+  const options = choice && Array.isArray(config.options) ? config.options : []
+  const selection = type === CONFIG_TYPES.MULTI_SELECT ? multiSelection(options, value.split(',')) : { options }
+  if (type === CONFIG_TYPES.MULTI_SELECT) value = selection.value
+  if (type === CONFIG_TYPES.SWITCH) value = String(value === 'true')
+  if (type === CONFIG_TYPES.DATETIME) value = value.trim()
+  const tags = type === CONFIG_TYPES.CUSTOM_MULTI_SELECT ? parseTags(value) : []
+  if (type === CONFIG_TYPES.CUSTOM_MULTI_SELECT) value = tags.join(',')
   return {
     uuid, key, type, value,
+    choiceLabel: type === CONFIG_TYPES.SINGLE_SELECT ? (options.find(option => option.value === value) || {}).label || '' : '',
+    selectedCount: type === CONFIG_TYPES.MULTI_SELECT && value ? value.split(',').length : 0,
     name: config.configName || key,
-    editable: [1, 2, 3, 4, 7, 8].includes(type),
+    editable: choice ? options.length > 0 : [
+      CONFIG_TYPES.TEXT, CONFIG_TYPES.SWITCH, CONFIG_TYPES.INTEGER,
+      CONFIG_TYPES.DECIMAL, CONFIG_TYPES.DATETIME, CONFIG_TYPES.CUSTOM_MULTI_SELECT
+    ].includes(type),
+    options: selection.options,
     initial: value,
     min: -2147483648,
-    display: configValue == null ? ([5, 6].includes(type) ? '暂无可用选项' : '未设置') : value,
+    display: choice ? '暂无可用选项' : (configValue == null ? '未设置' : value),
     error: '',
-    ...(type === 8 ? { tags, pending: '' } : {}),
-    ...(type === 7 ? dateParts(value) : {})
+    ...(type === CONFIG_TYPES.CUSTOM_MULTI_SELECT ? { tags, pending: '' } : {}),
+    ...(type === CONFIG_TYPES.DATETIME ? dateParts(value) : {})
   }
 }
 
 function validate(field, value) {
   const text = value.trim()
-  if (field.type === 3 && (!/^[+-]?\d+$/.test(text) || Number(text) < field.min || Number(text) > 2147483647)) {
+  if (field.type === CONFIG_TYPES.INTEGER && (!/^[+-]?\d+$/.test(text) || Number(text) < field.min || Number(text) > 2147483647)) {
     return '请输入有效的 32 位整数'
   }
-  if (field.type === 4 && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(text)) {
+  if (field.type === CONFIG_TYPES.DECIMAL && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(text)) {
     return '请输入有效的小数'
   }
-  if (field.type === 7 && text && !/^\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(text)) {
+  if (field.type === CONFIG_TYPES.DATETIME && text && !/^\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(text)) {
     return '请选择完整的日期和时间'
   }
   return ''
@@ -53,7 +83,13 @@ Page({
   ...access,
   data: {
     ...access.data,
+    configTypes: CONFIG_TYPES,
     fields: [],
+    groups: [],
+    keyword: '',
+    openIndex: -1,
+    revealCode: false,
+    changedCount: 0,
     timeRange: [range(24), range(60), range(60)],
     editable: false,
     canSave: false,
@@ -71,13 +107,26 @@ Page({
     if (!force && this._loadedVersion === version) return
     this.setData({ accessState: 'loading' })
     try {
-      const configs = await getSystemSettings()
+      const groups = await getSystemSettings()
       if (!current()) return
-      if (!Array.isArray(configs)) throw new Error('系统设置数据异常')
-      const fields = configs.map(toField)
+      if (!Array.isArray(groups)) throw new Error('系统设置数据异常')
+      const fields = []
+      this._groups = groups.map(({ groupUuid, groupName, configs }) => {
+        const indexes = configs.map(config => {
+          const index = fields.length
+          fields.push(toField(config))
+          return index
+        })
+        return { groupUuid, groupName, indexes }
+      })
       this._loadedVersion = version
       this.setData({
         fields,
+        groups: this._groups,
+        keyword: '',
+        openIndex: -1,
+        revealCode: false,
+        changedCount: 0,
         editable: fields.some(field => field.editable),
         canSave: false,
         saving: false,
@@ -89,12 +138,43 @@ Page({
     }
   },
 
+  search(event) {
+    const keyword = event.detail.value
+    const query = keyword.trim().toLowerCase()
+    const groups = !query ? this._groups : this._groups.map(group => {
+      const indexes = group.indexes.filter(index => {
+        const field = this.data.fields[index]
+        return [group.groupName, field.name, field.key].join(' ').toLowerCase().includes(query)
+      })
+      return { ...group, indexes }
+    }).filter(group => group.indexes.length)
+    this.setData({ keyword, groups, openIndex: -1 })
+  },
+
+  toggleOptions(event) {
+    if (this.data.saving) return
+    const index = Number(event.currentTarget.dataset.index)
+    this.setData({ openIndex: this.data.openIndex === index ? -1 : index })
+  },
+
+  toggleCode() {
+    this.setData({ revealCode: !this.data.revealCode })
+  },
+
   change(event) {
     const { index, action } = event.currentTarget.dataset
     let field = this.data.fields[index]
     if (this.data.saving || !field.editable) return
     let value = event.detail.value
-    if (field.type === 8) {
+    if (field.type === CONFIG_TYPES.SINGLE_SELECT) {
+      const option = field.options.find(item => item.value === value)
+      if (!option) return
+      field = { ...field, choiceLabel: option.label }
+    } else if (field.type === CONFIG_TYPES.MULTI_SELECT) {
+      const selection = multiSelection(field.options, value)
+      field = { ...field, options: selection.options, selectedCount: value.length }
+      value = selection.value
+    } else if (field.type === CONFIG_TYPES.CUSTOM_MULTI_SELECT) {
       const removing = action === 'remove'
       const text = removing ? field.pending : value
       const tags = parseTags(field.tags.concat(text).join(','))
@@ -116,10 +196,12 @@ Page({
     value = String(value)
     const error = value === field.initial ? '' : validate(field, value)
     const fields = this.data.fields.slice()
-    fields[index] = { ...field, value, error, ...(field.type === 7 ? dateParts(value) : {}) }
+    fields[index] = { ...field, value, error, ...(field.type === CONFIG_TYPES.DATETIME ? dateParts(value) : {}) }
     const changed = fields.filter(item => item.editable && item.value !== item.initial)
     this.setData({
       ['fields[' + index + ']']: fields[index],
+      changedCount: changed.length,
+      ...(field.type === CONFIG_TYPES.SINGLE_SELECT ? { openIndex: -1 } : {}),
       canSave: changed.length > 0 && changed.every(item => !item.error),
       error: ''
     })
@@ -137,9 +219,9 @@ Page({
       if (!current()) return
       const fields = this.data.fields.map(field => ({
         ...field, initial: field.value,
-        ...(field.type === 8 ? { tags: parseTags(field.value), pending: '' } : {})
+        ...(field.type === CONFIG_TYPES.CUSTOM_MULTI_SELECT ? { tags: parseTags(field.value), pending: '' } : {})
       }))
-      this.setData({ fields, canSave: false })
+      this.setData({ fields, canSave: false, changedCount: 0, openIndex: -1, revealCode: false })
       wx.showToast({ title: '设置已保存' })
     } catch (error) {
       if (current()) this.setData({ error: error.message || '保存失败' })

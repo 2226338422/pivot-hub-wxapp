@@ -1,107 +1,126 @@
+<template name="setting">
+  <view class="field">
+    <view class="field-line">
+      <text class="name">{{item.name}}</text>
+      <switch wx:if="{{item.type === configTypes.SWITCH}}" color="#6b7cf1" checked="{{item.value === 'true'}}"
+              disabled="{{saving}}" data-index="{{index}}" bindchange="change" />
+      <text wx:elif="{{!item.editable}}" class="pill">只读</text>
+      <view wx:elif="{{item.type === configTypes.SINGLE_SELECT || item.type === configTypes.MULTI_SELECT || item.type === configTypes.CUSTOM_MULTI_SELECT}}"
+            class="control selector {{openIndex === index ? 'opened' : ''}}" data-index="{{index}}" bindtap="toggleOptions">
+        <text wx:if="{{item.type === configTypes.SINGLE_SELECT}}">{{item.choiceLabel || '请选择'}}</text>
+        <text wx:elif="{{item.type === configTypes.MULTI_SELECT}}">{{item.selectedCount ? '已选择 ' + item.selectedCount + ' 项' : '请选择'}}</text>
+        <text wx:else>{{item.tags.length ? '已选择 ' + item.tags.length + ' 项' : '请选择或输入'}}</text>
+        <view class="arrow"></view>
+      </view>
+      <view wx:elif="{{item.type === configTypes.TEXT || item.type === configTypes.DECIMAL}}" class="control text-control">
+        <input value="{{item.value}}" disabled="{{saving}}" maxlength="-1" data-index="{{index}}" bindinput="change"
+               password="{{item.key === 'auth.quick-login.code' && !revealCode}}"
+               placeholder="{{item.type === configTypes.DECIMAL ? '请输入小数' : '请输入配置内容'}}" />
+        <text wx:if="{{item.key === 'auth.quick-login.code'}}" class="link" bindtap="toggleCode">{{revealCode ? '隐藏' : '显示'}}</text>
+      </view>
+      <view wx:elif="{{item.type === configTypes.INTEGER}}" class="row stepper">
+        <button
+          disabled="{{saving || (item.value !== '' && item.value <= item.min)}}"
+          data-action="step"
+          data-index="{{index}}"
+          data-step="-1"
+          bindtap="change"
+        >−</button>
+        <input
+          class="form-input number"
+          value="{{item.value}}"
+          disabled="{{saving}}"
+          data-index="{{index}}"
+          bindinput="change"
+        />
+        <button
+          disabled="{{saving || item.value >= 2147483647}}"
+          data-action="step"
+          data-index="{{index}}"
+          data-step="1"
+          bindtap="change"
+        >＋</button>
+      </view>
+      <block wx:elif="{{item.type === configTypes.DATETIME}}">
+        <view class="row date-time">
+          <picker
+            mode="date"
+            value="{{item.date}}"
+            disabled="{{saving}}"
+            data-index="{{index}}"
+            data-action="date"
+            bindchange="change"
+          >
+            <view class="form-input">{{item.date || '选择日期'}}</view>
+          </picker>
+          <picker
+            mode="multiSelector"
+            range="{{timeRange}}"
+            value="{{item.clock}}"
+            disabled="{{saving || !item.date}}"
+            data-index="{{index}}"
+            data-action="time"
+            bindchange="change"
+          >
+            <view class="form-input {{!item.date ? 'muted' : ''}}">{{item.time || '时分秒'}}</view>
+          </picker>
+          <button disabled="{{saving || !item.value}}" data-action="clear" data-index="{{index}}" bindtap="change">清空</button>
+        </view>
+      </block>
+    </view>
+    <view wx:if="{{openIndex === index}}" class="dropdown">
+      <radio-group wx:if="{{item.type === configTypes.SINGLE_SELECT}}" data-index="{{index}}" bindchange="change">
+        <label wx:for="{{item.options}}" wx:for-item="option" wx:key="value" class="choice">
+          <text>{{option.label}}</text>
+          <radio value="{{option.value}}" checked="{{item.value === option.value}}" color="#6b7cf1" disabled="{{saving}}" />
+        </label>
+      </radio-group>
+      <checkbox-group wx:elif="{{item.type === configTypes.MULTI_SELECT}}" data-index="{{index}}" bindchange="change">
+        <label wx:for="{{item.options}}" wx:for-item="option" wx:key="value" class="choice">
+          <checkbox value="{{option.value}}" checked="{{option.checked}}" color="#6b7cf1" disabled="{{saving}}" />
+          <text>{{option.label}}</text>
+        </label>
+      </checkbox-group>
+      <view wx:elif="{{item.type === configTypes.CUSTOM_MULTI_SELECT}}" class="tags-input">
+        <view
+          wx:for="{{item.tags}}" wx:for-item="tag" wx:for-index="tagIndex" wx:key="*this"
+          class="tag"
+        >
+          <text>{{tag}}</text>
+          <text class="tag-close" data-index="{{index}}" data-tag="{{tag}}" data-action="remove" bindtap="change">×</text>
+        </view>
+        <input
+          value="{{item.pending}}" disabled="{{saving}}" maxlength="-1"
+          placeholder="输入后按完成添加，可批量粘贴"
+          data-index="{{index}}"
+          confirm-type="done" bindinput="change" bindconfirm="change" bindblur="change"
+        />
+      </view>
+      <view wx:if="{{item.type !== configTypes.SINGLE_SELECT}}" class="done link" data-index="{{index}}" bindtap="toggleOptions">完成</view>
+    </view>
+    <view wx:if="{{!item.editable}}" class="hint">{{item.display}}</view>
+    <view wx:if="{{item.error}}" class="error">{{item.error}}</view>
+  </view>
+</template>
+
 <app-shell selected="functions">
   <page-state state="{{accessState}}" message="{{accessMessage}}" bindretry="retryAccess">
     <view class="page-content">
-      <view wx:if="{{!fields.length}}" class="empty">暂无有权查看的系统设置</view>
-      <view wx:else class="card settings">
-        <view wx:for="{{fields}}" wx:key="uuid" class="field">
-          <view class="row space-between">
-            <text class="name">{{item.name}}</text>
-            <switch
-              wx:if="{{item.type === 2}}"
-              color="#6b7cf1"
-              checked="{{item.value === 'true'}}"
-              disabled="{{saving}}"
-              data-index="{{index}}"
-              bindchange="change"
-            />
-            <text wx:elif="{{!item.editable}}" class="pill">只读</text>
-          </view>
-          <view wx:if="{{item.type === 3}}" class="row stepper">
-            <button
-              disabled="{{saving || (item.value !== '' && item.value <= item.min)}}"
-              data-action="step"
-              data-index="{{index}}"
-              data-step="-1"
-              bindtap="change"
-            >−</button>
-            <input
-              class="form-input number"
-              value="{{item.value}}"
-              disabled="{{saving}}"
-              data-index="{{index}}"
-              bindinput="change"
-            />
-            <button
-              disabled="{{saving || item.value >= 2147483647}}"
-              data-action="step"
-              data-index="{{index}}"
-              data-step="1"
-              bindtap="change"
-            >＋</button>
-          </view>
-          <block wx:elif="{{item.type === 7}}">
-            <view class="row date-time">
-              <picker
-                mode="date"
-                value="{{item.date}}"
-                disabled="{{saving}}"
-                data-index="{{index}}"
-                data-action="date"
-                bindchange="change"
-              >
-                <view class="form-input">{{item.date || '选择日期'}}</view>
-              </picker>
-              <picker
-                mode="multiSelector"
-                range="{{timeRange}}"
-                value="{{item.clock}}"
-                disabled="{{saving || !item.date}}"
-                data-index="{{index}}"
-                data-action="time"
-                bindchange="change"
-              >
-                <view class="form-input {{!item.date ? 'muted' : ''}}">{{item.time || '时分秒'}}</view>
-              </picker>
-              <button disabled="{{saving || !item.value}}" data-action="clear" data-index="{{index}}" bindtap="change">清空</button>
-            </view>
-          </block>
-          <view wx:elif="{{item.type === 8}}" class="tags-input">
-            <view
-              wx:for="{{item.tags}}" wx:for-item="tag" wx:for-index="tagIndex" wx:key="*this"
-              class="tag"
-            >
-              <text>{{tag}}</text>
-              <text class="tag-close" data-index="{{index}}" data-tag="{{tag}}" data-action="remove" bindtap="change">×</text>
-            </view>
-            <input
-              value="{{item.pending}}" disabled="{{saving}}" maxlength="-1"
-              placeholder="输入后按完成添加，可批量粘贴"
-              data-index="{{index}}"
-              confirm-type="done" bindinput="change" bindconfirm="change" bindblur="change"
-            />
-          </view>
-          <input
-            wx:elif="{{item.type === 1 || item.type === 4}}"
-            class="form-input value"
-            maxlength="-1"
-            value="{{item.value}}"
-            disabled="{{saving}}"
-            placeholder="{{item.type === 4 ? '请输入小数' : '请输入配置内容'}}"
-            data-index="{{index}}"
-            bindinput="change"
-          />
-          <view wx:elif="{{!item.editable}}" class="hint">{{item.display}}</view>
-          <view wx:if="{{item.error}}" class="error">{{item.error}}</view>
-        </view>
+      <view class="toolbar">
+        <text>共 {{fields.length}} 项配置</text>
+        <input class="search" placeholder="搜索配置名称" value="{{keyword}}" bindinput="search" confirm-type="search" />
+      </view>
+      <view wx:if="{{!groups.length}}" class="empty">{{fields.length ? '未找到匹配的配置' : '暂无有权查看的系统设置'}}</view>
+      <view wx:for="{{groups}}" wx:for-item="group" wx:key="groupUuid" class="card settings">
+        <view class="group-title">{{group.groupName}}<text>{{group.indexes.length}}</text></view>
+        <block wx:for="{{group.indexes}}" wx:for-item="idx" wx:key="*this">
+          <template is="setting" data="{{configTypes: configTypes, item: fields[idx], index: idx, saving: saving, timeRange: timeRange, openIndex: openIndex, revealCode: revealCode}}" />
+        </block>
       </view>
       <view wx:if="{{error}}" class="error">{{error}}</view>
-      <button
-        wx:if="{{editable}}"
-        class="primary-button save"
-        disabled="{{saving || !canSave}}"
-        loading="{{saving}}"
-        bindtap="save"
-      >保存修改</button>
+      <button wx:if="{{editable}}" class="primary-button save" disabled="{{saving || !canSave}}" loading="{{saving}}" bindtap="save">
+        保存修改{{changedCount ? '（' + changedCount + '）' : ''}}
+      </button>
     </view>
   </page-state>
 </app-shell>
